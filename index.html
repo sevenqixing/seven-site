@@ -779,14 +779,14 @@ function renderMaterialCats(){
     const kw = materialKw.trim().toLowerCase();
     const realCats = cats.filter(c => c.name !== "全部素材");
 
-    // ---------- 卡片一：详细分类（文字 + 封面图） ----------
+    // ---------- 卡片一：详细分类（纯文字） ----------
     const catCard = document.getElementById("materialCatCard");
     const catList = document.getElementById("materialCatList");
     if (catCard && catList){
+        catCard.style.display = "";
         if (!realCats.length){
-            catCard.style.display = "none";
+            catList.innerHTML = `<p class="mat-empty">还没有角色分类，后台在「素材群 → 详细分类」里添加角色名，就会出现在这里</p>`;
         } else {
-            catCard.style.display = "";
             const shownCats = kw ? realCats.filter(c => c.name.toLowerCase().includes(kw)) : realCats;
             catList.innerHTML = shownCats.length
                 ? shownCats.map(c => `
