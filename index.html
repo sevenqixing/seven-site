@@ -119,6 +119,14 @@
         .mat-media .preview-video{margin:0}
         .mat-media .preview-video video{border-radius:12px}
         .mat-empty{color:var(--ink-soft);font-size:13px;padding:8px 0;grid-column:1/-1}
+        .cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:12px;margin-top:4px}
+        .cat-item{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;text-align:center;transition:transform .15s,box-shadow .15s,border-color .15s}
+        .cat-item img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:var(--blue-soft)}
+        .cat-item .cat-ph{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--purple);background:linear-gradient(135deg,var(--pink-soft),var(--blue-soft))}
+        .cat-item span{display:block;padding:8px 6px;font-size:13px;color:var(--nav-text);word-break:break-all}
+        .cat-item.active{border-color:var(--pink);box-shadow:0 0 0 3px var(--pink-soft)}
+        .cat-item:hover{transform:translateY(-2px)}
+        .info-card .cat-hint{font-size:12px;color:var(--ink-soft);margin-bottom:4px}
         .card-body{padding:16px}
         .card-body h3{font-size:17px;margin-bottom:6px}
         .card-body .card-sub{font-size:13px;color:var(--accent);margin-bottom:6px}
@@ -334,11 +342,17 @@
             <div class="search-bar">
                 <input type="text" id="materialSearch" placeholder="搜索角色名，如 唐三 / 小舞">
             </div>
-            <div class="chip-group">
-                <div class="chip-label"><span id="materialCatTitle">详细分类</span></div>
-                <div class="chips" id="materialCatChips"></div>
-            </div>
-            <div id="materialCatBody"></div>
+        </div>
+
+        <div class="info-card" id="materialCatCard" style="display:none">
+            <h3 class="info-title"><span class="star">★</span> <span id="materialCatTitle">详细分类</span></h3>
+            <div class="cat-hint">点一下某个角色就能只看它的预览</div>
+            <div class="cat-grid" id="materialCatList"></div>
+        </div>
+
+        <div class="info-card" id="materialPreviewCard" style="display:none">
+            <h3 class="info-title"><span class="star">★</span> 更多视频和图片预览</h3>
+            <div class="mat-media" id="materialPreviewGrid"></div>
         </div>
     </div>
 </div>
@@ -762,58 +776,70 @@ function materialCatList(m){
         images: normMedia(m.gallery, "image")
     }];
 }
-function renderMaterialCats(){
-    const body = document.getElementById("materialCatBody");
-    const chips = document.getElementById("materialCatChips");
-    const d = currentMaterial;
-    if (!body || !d) return;
-    const all = materialCatList(d);
-    const kw = materialKw.trim().toLowerCase();
-    const shown = kw ? all.filter(c => c.name.toLowerCase().includes(kw)) : all;
+let materialActiveCat = "";
 
-    if (chips){
-        chips.innerHTML = `<a class="chip ${kw ? "" : "active"}" data-cat="__all">全部</a>` +
-            all.map(c => `<a class="chip ${kw && kw === c.name.toLowerCase() ? "active" : ""}" data-cat="${esc(c.name)}">${esc(c.name)}</a>`).join("");
-        chips.querySelectorAll(".chip").forEach(ch => {
-            ch.onclick = () => {
-                const v = ch.dataset.cat;
-                materialKw = (v === "__all") ? "" : v;
-                const inp = document.getElementById("materialSearch");
-                if (inp) inp.value = materialKw;
-                renderMaterialCats();
-            };
-        });
+function renderMaterialCats(){
+    const d = currentMaterial;
+    if (!d) return;
+    const cats = materialCatList(d);
+    const kw = materialKw.trim().toLowerCase();
+    const realCats = cats.filter(c => c.name !== "全部素材");
+
+    // ---------- 卡片一：详细分类（文字 + 封面图） ----------
+    const catCard = document.getElementById("materialCatCard");
+    const catList = document.getElementById("materialCatList");
+    if (catCard && catList){
+        if (!realCats.length){
+            catCard.style.display = "none";
+        } else {
+            catCard.style.display = "";
+            const shownCats = kw ? realCats.filter(c => c.name.toLowerCase().includes(kw)) : realCats;
+            catList.innerHTML = shownCats.length
+                ? shownCats.map(c => `
+                    <div class="cat-item ${materialActiveCat === c.name ? "active" : ""}" data-cat="${esc(c.name)}">
+                        ${c.cover ? `<img src="${esc(c.cover)}" alt="" loading="lazy">` : `<div class="cat-ph">✦</div>`}
+                        <span>${esc(c.name)}</span>
+                    </div>`).join("")
+                : `<p class="mat-empty">没有匹配的角色</p>`;
+            catList.querySelectorAll(".cat-item").forEach(el => {
+                el.onclick = () => {
+                    materialActiveCat = (materialActiveCat === el.dataset.cat) ? "" : el.dataset.cat;
+                    renderMaterialCats();
+                };
+            });
+        }
     }
 
-    if (!shown.length){
-        body.innerHTML = `<p class="mat-empty">没有匹配的角色，换个关键词试试。</p>`;
+    // ---------- 卡片二：更多视频和图片预览 ----------
+    const prevCard = document.getElementById("materialPreviewCard");
+    const grid = document.getElementById("materialPreviewGrid");
+    if (!prevCard || !grid) return;
+
+    let pool = cats;
+    if (materialActiveCat) pool = cats.filter(c => c.name === materialActiveCat);
+    else if (kw) pool = cats.filter(c => c.name.toLowerCase().includes(kw));
+
+    const media = [];
+    pool.forEach(c => {
+        c.videos.forEach(v => media.push({ type: "video", src: v, cat: c.name }));
+        c.images.forEach(im => media.push({ type: "image", src: im, cat: c.name }));
+    });
+
+    if (!media.length){
+        prevCard.style.display = "none";
         return;
     }
+    prevCard.style.display = "";
 
-    body.innerHTML = shown.map((c, gi) => `
-        <div class="mat-block">
-            <div class="mat-block-head"><h4><span class="star">✦</span> ${esc(c.name)}</h4></div>
-            <div class="mat-media">
-                ${c.videos.map(v => videoBlock(v).replace("preview-video", "preview-video")).join("")}
-                ${c.images.map((src, i) => `<img src="${esc(src)}" data-mat="${gi}-${i}" loading="lazy" alt="">`).join("")}
-                ${(!c.videos.length && !c.images.length) ? `<p class="mat-empty">该分类还没有素材。</p>` : ""}
-            </div>
-        </div>`).join("");
+    const imgs = [];
+    grid.innerHTML = media.map(m => {
+        if (m.type === "video") return videoBlock(m.src);
+        const idx = imgs.push(m.src) - 1;
+        return `<img src="${esc(m.src)}" data-mat="${idx}" loading="lazy" alt="">`;
+    }).join("");
 
-    const flat = [];
-    shown.forEach((c, gi) => c.images.forEach((src, i) => flat.push(src)));
-    body.querySelectorAll("img[data-mat]").forEach(im => {
-        im.onclick = () => {
-            const key = im.dataset.mat;
-            let idx = 0, n = 0;
-            shown.some((c, gi) => {
-                if (c.images.length && key.startsWith(gi + "-")){ idx = n + Number(key.split("-")[1]); return true; }
-                n += c.images.length;
-                return false;
-            });
-            lbList = flat;
-            openLightbox(Math.max(0, idx));
-        };
+    grid.querySelectorAll("img[data-mat]").forEach(im => {
+        im.onclick = () => { lbList = imgs; openLightbox(Number(im.dataset.mat)); };
     });
 }
 
@@ -850,6 +876,7 @@ function openMaterial(idx){
     });
     currentMaterial = d;
     materialKw = "";
+    materialActiveCat = "";
     const mInp = document.getElementById("materialSearch");
     if (mInp){
         mInp.value = "";
