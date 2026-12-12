@@ -102,6 +102,7 @@
         .card:hover .card-media{filter:brightness(1.03)}
         .card-media{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--blue-soft)}
         .card-media.ph{display:flex;align-items:center;justify-content:center;color:var(--ink-soft);font-size:12px}
+        .card-media.card-video{pointer-events:none;object-fit:cover}
         .card-body{padding:16px}
         .card-body h3{font-size:17px;margin-bottom:6px}
         .card-body .card-sub{font-size:13px;color:var(--accent);margin-bottom:6px}
@@ -544,10 +545,22 @@ function renderPrices(){
 }
 
 // ================= 卡片 =================
+// 卡片封面：有视频文件就用静音自动循环的"动态封面"，否则用图片
+function cardVideoSrc(item){
+    const v = (item && (item.videoFile || item.videoEmbed)) || "";
+    if (!v) return "";
+    return isVideoFile(v) ? v : "";
+}
+function cardMedia(item){
+    const v = cardVideoSrc(item);
+    if (v){
+        return `<video class="card-media card-video" src="${esc(v)}" muted loop playsinline autoplay preload="metadata"></video>`;
+    }
+    if (item.cover) return `<img class="card-media" src="${esc(item.cover)}" alt="" loading="lazy">`;
+    return `<div class="card-media ph">暂无封面</div>`;
+}
 function cardHTML(item){
-    const media = item.cover
-        ? `<img class="card-media" src="${esc(item.cover)}" alt="" loading="lazy">`
-        : `<div class="card-media ph">暂无封面</div>`;
+    const media = cardMedia(item);
     return `
         <div class="card">
             ${media}
@@ -636,7 +649,7 @@ function renderMaterials(){
     }
     wrap.innerHTML = MATERIALS.map((m,i) => `
         <div class="card" data-idx="${i}">
-            ${m.cover ? `<img class="card-media" src="${esc(m.cover)}" alt="" loading="lazy">` : `<div class="card-media ph">暂无封面</div>`}
+            ${cardMedia(m)}
             <div class="card-body">
                 <h3>${esc(m.name)}</h3>
                 <p>${esc(m.desc)}</p>
@@ -702,7 +715,7 @@ function renderPresetGrid(list){
     }
     wrap.innerHTML = list.map(p => `
         <div class="card" data-title="${esc(p.title)}">
-            ${p.cover ? `<img class="card-media" src="${esc(p.cover)}" alt="" loading="lazy">` : `<div class="card-media ph">暂无封面</div>`}
+            ${cardMedia(p)}
             <div class="card-body">
                 <h3>${esc(p.title)}</h3>
                 <p class="card-sub">${esc(p.category)}</p>
@@ -749,7 +762,7 @@ function renderDetailGroups(list){
             <div class="related-grid">
                 ${groups[t].map(i => `
                     <div class="card" data-anime="${esc(i.anime)}">
-                        ${i.cover ? `<img class="card-media" src="${esc(i.cover)}" alt="" loading="lazy">` : `<div class="card-media ph">暂无封面</div>`}
+                        ${cardMedia(i)}
                         <div class="card-body">
                             <div class="detail-go">查看 ${esc(presetTitle)} 全部预览</div>
                             <div class="card-foot anime-other">${esc(t)} 其他调色</div>
@@ -783,7 +796,7 @@ function openAnime(anime, kw){
             const cover = x.cover || p.cover;
             return `
                 <div class="card" data-preset="${esc(x.preset)}">
-                    ${cover ? `<img class="card-media" src="${esc(cover)}" alt="" loading="lazy">` : `<div class="card-media ph">暂无封面</div>`}
+                    ${cardMedia({cover: cover, videoFile: x.videoFile || p.videoFile || "", videoEmbed: x.videoEmbed || ""})}
                     <div class="card-body">
                         <h3>${esc(x.preset)}</h3>
                         <p>${p.category ? esc(p.category) : ""}</p>
