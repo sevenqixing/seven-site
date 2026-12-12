@@ -547,7 +547,11 @@ function renderPrices(){
 // ================= 卡片 =================
 // 卡片封面：有视频文件就用静音自动循环的"动态封面"，否则用图片
 function cardVideoSrc(item){
-    const v = (item && (item.videoFile || item.videoEmbed)) || "";
+    let v = (item && (item.videoFile || item.videoEmbed)) || "";
+    if (!v && item && item.videos && item.videos.length){
+        const first = item.videos[0];
+        v = typeof first === "string" ? first : (first && (first.file || first.url || first.src)) || "";
+    }
     if (!v) return "";
     return isVideoFile(v) ? v : "";
 }
@@ -664,11 +668,23 @@ function openMaterial(idx){
     if (!d) return;
     const imgs = [];
     if (d.cover) imgs.push(d.cover);
-    imgs.push(...d.gallery);
+    (d.gallery || []).forEach(g => {
+        const v = typeof g === "string" ? g : (g && (g.image || g.url || g.src)) || "";
+        if (v) imgs.push(v);
+    });
+    const innerVids = [];
+    if (d.videoFile) innerVids.push(d.videoFile);
+    (d.videos || []).forEach(v => {
+        const u = typeof v === "string" ? v : (v && (v.file || v.url || v.src)) || "";
+        if (u) innerVids.push(u);
+    });
+    const mainVid = d.videoEmbed && !isVideoFile(d.videoEmbed) ? d.videoEmbed : (innerVids[0] || "");
+    const restVids = d.videoEmbed && !isVideoFile(d.videoEmbed) ? innerVids : innerVids.slice(1);
     document.getElementById("materialDetailMedia").innerHTML =
-        ((d.videoFile || d.videoEmbed) ? videoBlock(d.videoFile || d.videoEmbed).replace('preview-video', 'material-video') : "") +
+        (mainVid ? videoBlock(mainVid).replace('preview-video', 'material-video') : "") +
+        restVids.map(v => videoBlock(v).replace('preview-video', 'material-video')).join("") +
         (imgs.length ? `<div class="gallery">${imgs.map((g,i) => `<img src="${esc(g)}" data-g="${i}" loading="lazy">`).join("")}</div>` : "");
-    const hasMedia = !!((d.videoFile || d.videoEmbed) || imgs.length);
+    const hasMedia = !!((mainVid || restVids.length) || imgs.length);
     const mWrap = document.querySelector("#view-material .detail-wrap");
     if (mWrap) mWrap.classList.toggle("single", !hasMedia);
     document.getElementById("materialDetailInfo").innerHTML = `
