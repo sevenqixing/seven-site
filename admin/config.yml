@@ -132,6 +132,11 @@ collections:
                 widget: "list"
                 required: false
                 field: { label: "图片", name: "image", widget: "image" }
+              - label: "群内视频（可多条，自动循环播放）"
+                name: "videos"
+                widget: "list"
+                required: false
+                field: { label: "视频文件", name: "file", widget: "file" }
 
   # 5. 素材群
   - name: "material"
