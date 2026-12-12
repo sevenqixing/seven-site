@@ -63,6 +63,9 @@ collections:
             field: { label: "条目", name: "text", widget: "string" }
           - { label: "必看卡片标题", name: "noticeTitle", widget: "string", default: "必看" }
           - { label: "素材群必看标题", name: "materialNoticeTitle", widget: "string", default: "必看", required: false }
+          - { label: "素材详情·详细分类标题", name: "materialCatTitle", widget: "string", default: "详细分类", required: false }
+          - { label: "素材详情·群内预览标题", name: "materialGroupTitle", widget: "string", default: "群内预览", required: false }
+          - { label: "素材详情·更多预览标题", name: "materialPreviewTitle", widget: "string", default: "更多视频和图片预览", required: false }
           - label: "素材群必看（一条一行）"
             name: "materialNotices"
             widget: "list"
