@@ -850,6 +850,43 @@ document.getElementById("materialBackBtn").onclick = showList;
     renderChips();
     filterPresets();
 })();
+
+// ================= 卡片动态封面：进入视口自动播放，离开暂停 =================
+(function(){
+    let io = null;
+    if ("IntersectionObserver" in window){
+        io = new IntersectionObserver(function(entries){
+            entries.forEach(function(e){
+                const v = e.target;
+                if (e.isIntersecting){
+                    const pr = v.play();
+                    if (pr && pr.catch) pr.catch(function(){});
+                } else {
+                    try { v.pause(); } catch(_) {}
+                }
+            });
+        }, { threshold: 0.15 });
+    }
+    function scan(){
+        const list = document.querySelectorAll("video.card-video:not([data-io])");
+        list.forEach(function(v){
+            v.setAttribute("data-io", "1");
+            v.muted = true;
+            v.loop = true;
+            if (io) io.observe(v);
+            else {
+                const pr = v.play();
+                if (pr && pr.catch) pr.catch(function(){});
+            }
+        });
+    }
+    document.addEventListener("DOMContentLoaded", scan);
+    if ("MutationObserver" in window){
+        new MutationObserver(scan).observe(document.documentElement, { childList: true, subtree: true });
+    }
+    window.addEventListener("load", scan);
+    setTimeout(scan, 800);
+})();
 </script>
 </body>
 </html>
