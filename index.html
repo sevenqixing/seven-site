@@ -592,7 +592,7 @@ function isVideoFile(u){
 function videoBlock(v){
     if (!v) return "";
     if (!/^https?:/i.test(v) || isVideoFile(v)){
-        return `<div class="preview-video"><video src="${esc(v)}" controls playsinline style="width:100%;border-radius:14px;background:#000"></video></div>`;
+        return `<div class="preview-video"><video class="auto-video" src="${esc(v)}" controls autoplay muted loop playsinline preload="metadata" style="width:100%;border-radius:14px;background:#000"></video></div>`;
     }
     return `<div class="preview-video"><iframe src="${esc(v)}" allowfullscreen></iframe></div>`;
 }
@@ -868,7 +868,7 @@ document.getElementById("materialBackBtn").onclick = showList;
         }, { threshold: 0.15 });
     }
     function scan(){
-        const list = document.querySelectorAll("video.card-video:not([data-io])");
+        const list = document.querySelectorAll("video.card-video:not([data-io]), video.auto-video:not([data-io])");
         list.forEach(function(v){
             v.setAttribute("data-io", "1");
             v.muted = true;
@@ -886,6 +886,7 @@ document.getElementById("materialBackBtn").onclick = showList;
     }
     window.addEventListener("load", scan);
     setTimeout(scan, 800);
+    document.addEventListener("click", function(){ setTimeout(scan, 120); }, true);
 })();
 </script>
 </body>
