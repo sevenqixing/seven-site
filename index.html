@@ -693,7 +693,7 @@ function renderMaterials(){
             <div class="card-body">
                 <h3>${esc(m.name)}</h3>
                 <p>${esc(m.desc)}</p>
-                <div class="meta">${m.price ? `<span class="tag price-tag">¥ ${esc(m.price)}</span>` : ""}<span class="tag">${matCount(m)} 个预览</span></div>
+                <div class="meta">${m.price ? `<span class="tag price-tag">${esc(m.price)}</span>` : ""}<span class="tag">${matCount(m)} 个预览</span></div>
             </div>
         </div>`).join("");
     wrap.querySelectorAll(".card").forEach(el => el.onclick = () => openMaterial(Number(el.dataset.idx)));
@@ -809,7 +809,8 @@ function openMaterial(idx){
     if (mWrap) mWrap.classList.toggle("single", !hasMedia);
     document.getElementById("materialDetailInfo").innerHTML = `
         <h2>★ ${esc(d.name)}</h2>
-        <p>${esc(d.desc)}</p>`;
+        <p>${esc(d.desc)}</p>
+        ${d.price ? `<div class="meta" style="margin-top:10px"><span class="tag price-tag">${esc(d.price)}</span></div>` : ""}`;
     document.querySelectorAll("#materialDetailMedia [data-g]").forEach(im => {
         im.onclick = () => { lbList = imgs; openLightbox(Number(im.dataset.g)); };
     });
