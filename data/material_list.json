@@ -1,24 +1,693 @@
 {
   "items": [
     {
-      "price": "50 元",
       "name": "All-in 国漫素材群",
-      "desc": "永更\n主更：沧元图、斗罗大陆、光阴之外、斩神\n次更：神印、仙逆\n以上均包含剧场版\n其他看着更\n",
-      "gallery": [
-        "/seven-site/images/uploads/img_7398.jpeg",
-        "/seven-site/images/uploads/img_7399.jpeg"
-      ],
-      "videoFile": "/seven-site/images/uploads/all-in-预览.mp4",
+      "desc": "汇总多部国漫高清片源、角色 cut、场景素材，持续更新。",
       "cover": "",
-      "videos": [
-        null
-      ],
+      "videoEmbed": "",
+      "gallery": [],
+      "price": "50 元",
+      "videos": [],
       "categories": [
         {
-          "name": "目前详细分类： 片头logo、标题、风景、回头、其他（如走路，响指等等）、抬头、眼睛、运镜、站位群像、 男神：陈平安、陈长生、崔东山、苟寒食、谷安、姬玄、江离、李长寿、牧尘、哪吒、齐静春、秦牧、融念冰、什道人、石昊、兽神（诛仙）、太清、唐棠、天海胜雪、天海牙儿、许诺、许应、有莘不破、余人、张小凡、折袖。周齐云 侯卿、李星云 阿宝、阿加雷斯、创世神、枫秀、韩羽、林鑫、龙皓晨、日月旋涡、天谴、瓦沙克、杨文昭、伊莱克斯、张放放 清水、王林 女神：爱神（绝世唐门）、安妙依、白落衡、白凝、白月魁、碧姬、碧瑶、大祭司【完美世界】、凤女、凤雪儿、谷宁、寒鸦、幻灵王、火灵儿、姬青、姬紫月、江楠楠、金瓶儿、孔宣、蓝灵娥、李缨宁、玲珑（诛仙）、凌清寒、柳神、龙吉、陆雪琪、罗绮、洛璃、马小桃、梅凝、孟婆（择日飞升）、莫雨、慕兰圣女、慕沛灵、南宫婉、南客、南秋秋、宁姚、青襞、请衍静、宋玉、唐舞桐、唐雅、温清璇。萧潇。小白【诛仙】、小医仙、徐欣、徐有容、雪女【绝世唐门】、薰儿、叶骨衣、叶夕水、银月、应欢欢、应笑笑、有琴玄雅、元未央、云霄、紫灵"
+          "name": "片头logo",
+          "group": "分镜素材",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "标题",
+          "group": "分镜素材",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "风景",
+          "group": "分镜素材",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "回头",
+          "group": "分镜素材",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "其他（如走路，响指等等）",
+          "group": "分镜素材",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "抬头",
+          "group": "分镜素材",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "眼睛",
+          "group": "分镜素材",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "运镜",
+          "group": "分镜素材",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "站位群像",
+          "group": "分镜素材",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "陈平安",
+          "group": "男神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "陈长生",
+          "group": "男神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "崔东山",
+          "group": "男神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "苟寒食",
+          "group": "男神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "谷安",
+          "group": "男神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "姬玄",
+          "group": "男神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "江离",
+          "group": "男神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "李长寿",
+          "group": "男神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "牧尘",
+          "group": "男神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "哪吒",
+          "group": "男神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "齐静春",
+          "group": "男神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "秦牧",
+          "group": "男神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "融念冰",
+          "group": "男神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "什道人",
+          "group": "男神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "石昊",
+          "group": "男神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "兽神（诛仙）",
+          "group": "男神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "太清",
+          "group": "男神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "唐棠",
+          "group": "男神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "天海胜雪",
+          "group": "男神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "天海牙儿",
+          "group": "男神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "许诺",
+          "group": "男神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "许应",
+          "group": "男神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "有莘不破",
+          "group": "男神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "余人",
+          "group": "男神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "张小凡",
+          "group": "男神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "折袖",
+          "group": "男神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "周齐云",
+          "group": "男神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "侯卿",
+          "group": "男神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "李星云",
+          "group": "男神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "阿宝",
+          "group": "男神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "阿加雷斯",
+          "group": "男神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "创世神",
+          "group": "男神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "枫秀",
+          "group": "男神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "韩羽",
+          "group": "男神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "林鑫",
+          "group": "男神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "龙皓晨",
+          "group": "男神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "日月旋涡",
+          "group": "男神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "天谴",
+          "group": "男神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "瓦沙克",
+          "group": "男神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "杨文昭",
+          "group": "男神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "伊莱克斯",
+          "group": "男神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "张放放",
+          "group": "男神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "清水",
+          "group": "男神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "王林",
+          "group": "男神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "爱神（绝世唐门）",
+          "group": "女神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "安妙依",
+          "group": "女神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "白落衡",
+          "group": "女神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "白凝",
+          "group": "女神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "白月魁",
+          "group": "女神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "碧姬",
+          "group": "女神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "碧瑶",
+          "group": "女神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "大祭司【完美世界】",
+          "group": "女神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "凤女",
+          "group": "女神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "凤雪儿",
+          "group": "女神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "谷宁",
+          "group": "女神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "寒鸦",
+          "group": "女神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "幻灵王",
+          "group": "女神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "火灵儿",
+          "group": "女神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "姬青",
+          "group": "女神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "姬紫月",
+          "group": "女神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "江楠楠",
+          "group": "女神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "金瓶儿",
+          "group": "女神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "孔宣",
+          "group": "女神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "蓝灵娥",
+          "group": "女神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "李缨宁",
+          "group": "女神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "玲珑（诛仙）",
+          "group": "女神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "凌清寒",
+          "group": "女神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "柳神",
+          "group": "女神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "龙吉",
+          "group": "女神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "陆雪琪",
+          "group": "女神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "罗绮",
+          "group": "女神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "洛璃",
+          "group": "女神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "马小桃",
+          "group": "女神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "梅凝",
+          "group": "女神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "孟婆（择日飞升）",
+          "group": "女神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "莫雨",
+          "group": "女神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "慕兰圣女",
+          "group": "女神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "慕沛灵",
+          "group": "女神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "南宫婉",
+          "group": "女神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "南客",
+          "group": "女神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "南秋秋",
+          "group": "女神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "宁姚",
+          "group": "女神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "青襞",
+          "group": "女神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "请衍静",
+          "group": "女神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "宋玉",
+          "group": "女神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "唐舞桐",
+          "group": "女神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "唐雅",
+          "group": "女神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "温清璇",
+          "group": "女神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "萧潇",
+          "group": "女神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "小白【诛仙】",
+          "group": "女神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "小医仙",
+          "group": "女神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "徐欣",
+          "group": "女神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "徐有容",
+          "group": "女神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "雪女【绝世唐门】",
+          "group": "女神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "薰儿",
+          "group": "女神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "叶骨衣",
+          "group": "女神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "叶夕水",
+          "group": "女神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "银月",
+          "group": "女神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "应欢欢",
+          "group": "女神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "应笑笑",
+          "group": "女神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "有琴玄雅",
+          "group": "女神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "元未央",
+          "group": "女神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "云霄",
+          "group": "女神",
+          "videos": [],
+          "images": []
+        },
+        {
+          "name": "紫灵",
+          "group": "女神",
+          "videos": [],
+          "images": []
         }
-      ],
-      "videoEmbed": ""
+      ]
     },
     {
       "name": "斗罗大陆单独素材群",
