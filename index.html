@@ -88,10 +88,15 @@
         .chip.active .count{color:#fff}
 
         /* 搜索 */
-        .search-bar{margin:14px 0 24px;position:relative;max-width:360px}
+        .search-bar{margin:14px 0 24px;position:relative;max-width:520px}
         .search-bar::before{content:"🔍";position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:14px;opacity:.5}
-        #searchInput,#animeSearch,#detailSearch{padding:11px 14px 11px 40px;width:100%;border:1px solid var(--line);border-radius:24px;font-size:15px;background:#fff;transition:border-color .15s,box-shadow .15s}
-        #searchInput:focus,#animeSearch:focus,#detailSearch:focus{outline:none;border-color:var(--pink);box-shadow:0 0 0 3px var(--pink-soft)}
+        #searchInput,#animeSearch,#detailSearch,#materialSearch{padding:12px 44px 12px 42px;width:100%;border:1px solid var(--line);border-radius:24px;font-size:15px;background:#fff;transition:border-color .15s,box-shadow .15s,background .15s}
+        #searchInput:focus,#animeSearch:focus,#detailSearch:focus,#materialSearch:focus{outline:none;border-color:var(--pink);box-shadow:0 0 0 4px var(--pink-soft);background:#fffdfe}
+        #searchInput::placeholder,#animeSearch::placeholder,#detailSearch::placeholder,#materialSearch::placeholder{color:#b3a3ae}
+        .search-clear{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:22px;height:22px;border:none;border-radius:50%;background:var(--blue-soft);color:#6b7c8e;font-size:15px;line-height:1;cursor:pointer;display:none;align-items:center;justify-content:center;padding:0}
+        .search-bar.has-value .search-clear{display:flex}
+        .search-clear:hover{background:var(--pink-soft);color:#a75576}
+        .search-hint{font-size:12px;color:var(--ink-soft);margin:-14px 0 18px;padding-left:4px}
 
         /* 卡片网格 */
         .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
@@ -327,7 +332,7 @@
         </div>
         <div class="material-tools">
             <div class="search-bar">
-                <input type="text" id="materialSearch" placeholder="搜索角色 / 分类...">
+                <input type="text" id="materialSearch" placeholder="搜索角色名，如 唐三 / 小舞">
             </div>
             <div class="chip-group">
                 <div class="chip-label"><span id="materialCatTitle">详细分类</span></div>
@@ -422,6 +427,35 @@ async function loadJSON(path, fallback){
     }catch(e){
         return fallback;
     }
+}
+
+// ================= 搜索框清空按钮 =================
+function bindSearchClear(){
+    document.querySelectorAll(".search-bar").forEach(function(bar){
+        const inp = bar.querySelector("input");
+        if (!inp) return;
+        let btn = bar.querySelector(".search-clear");
+        if (!btn){
+            btn = document.createElement("button");
+            btn.className = "search-clear";
+            btn.type = "button";
+            btn.setAttribute("aria-label", "清空");
+            btn.textContent = "×";
+            bar.appendChild(btn);
+        }
+        const sync = function(){ bar.classList.toggle("has-value", !!inp.value); };
+        if (!inp.dataset.clearBound){
+            inp.dataset.clearBound = "1";
+            inp.addEventListener("input", sync);
+        }
+        sync();
+        btn.onclick = function(){
+            inp.value = "";
+            sync();
+            inp.dispatchEvent(new Event("input", { bubbles: true }));
+            inp.focus();
+        };
+    });
 }
 
 // ================= 数据 =================
@@ -995,6 +1029,7 @@ document.getElementById("materialBackBtn").onclick = showList;
     renderMaterials();
     renderChips();
     filterPresets();
+    bindSearchClear();
 })();
 
 // ================= 卡片动态封面：进入视口自动播放，离开暂停 =================
