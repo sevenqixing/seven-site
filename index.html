@@ -119,6 +119,9 @@
         .mat-media .preview-video{margin:0}
         .mat-media .preview-video video{border-radius:12px}
         .mat-empty{color:var(--ink-soft);font-size:13px;padding:8px 0;grid-column:1/-1}
+        #materialGroupGrid{grid-template-columns:repeat(2,1fr)}
+        #materialGroupGrid img{aspect-ratio:auto;height:auto;max-height:420px;object-fit:contain;background:var(--blue-soft);cursor:zoom-in}
+        @media (max-width:560px){#materialGroupGrid{grid-template-columns:1fr}}
         .cat-grid{display:block;margin-top:10px}
         .cat-group{margin-top:14px}
         .cat-group:first-child{margin-top:0}
