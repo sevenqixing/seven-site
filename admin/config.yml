@@ -176,6 +176,7 @@ collections:
                 summary: "{{fields.name}}"
                 fields:
                   - { label: "分类名（角色 / 作品）", name: "name", widget: "string" }
+                  - { label: "分组（如 分镜素材 / 男神 / 女神，可空）", name: "group", widget: "string", required: false }
                   - label: "视频（可多条）"
                     name: "videos"
                     widget: "list"
