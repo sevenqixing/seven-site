@@ -467,7 +467,10 @@ async function loadAll(){
         cover: assetUrl(x.cover || ""),
         videoEmbed: (x.videoEmbed || "").trim(),
         videoFile: assetUrl(x.videoFile || ""),
-        gallery: galleryOf(x)
+        gallery: galleryOf(x),
+        price: (x.price || "").toString().trim(),
+        videos: x.videos || [],
+        categories: x.categories || []
     })).filter(x => x.name && !x.hidden);
     REPAIRS = ((repair && repair.items) || []).map((x,i) => ({
         idx: i,
