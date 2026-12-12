@@ -62,6 +62,12 @@ collections:
             required: false
             field: { label: "条目", name: "text", widget: "string" }
           - { label: "必看卡片标题", name: "noticeTitle", widget: "string", default: "必看" }
+          - { label: "素材群必看标题", name: "materialNoticeTitle", widget: "string", default: "必看", required: false }
+          - label: "素材群必看（一条一行）"
+            name: "materialNotices"
+            widget: "list"
+            required: false
+            field: { label: "条目", name: "text", widget: "string" }
           - { label: "联系板块标题", name: "contactTitle", widget: "string", default: "★ 联系接单" }
           - { label: "联系板块说明", name: "contactText", widget: "text", required: false }
           - label: "联系方式（一条一行，如 QQ：xxx）"
@@ -137,6 +143,25 @@ collections:
                 widget: "list"
                 required: false
                 field: { label: "视频文件", name: "file", widget: "file" }
+              - { label: "价格（如 50 元）", name: "price", widget: "string", required: false }
+              - label: "详细分类（按角色 / 作品分组）"
+                name: "categories"
+                widget: "list"
+                required: false
+                summary: "{{fields.name}}"
+                fields:
+                  - { label: "分类名（角色 / 作品）", name: "name", widget: "string" }
+                  - { label: "封面图（可空）", name: "cover", widget: "image", required: false }
+                  - label: "视频（可多条）"
+                    name: "videos"
+                    widget: "list"
+                    required: false
+                    field: { label: "视频文件", name: "file", widget: "file" }
+                  - label: "图片（可多张）"
+                    name: "images"
+                    widget: "list"
+                    required: false
+                    field: { label: "图片", name: "image", widget: "image" }
 
   # 5. 素材群
   - name: "material"
