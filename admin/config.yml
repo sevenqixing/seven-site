@@ -138,30 +138,6 @@ collections:
                 widget: "list"
                 required: false
                 field: { label: "图片", name: "image", widget: "image" }
-              - label: "群内视频（可多条，自动循环播放）"
-                name: "videos"
-                widget: "list"
-                required: false
-                field: { label: "视频文件", name: "file", widget: "file" }
-              - { label: "价格（如 50 元）", name: "price", widget: "string", required: false }
-              - label: "详细分类（按角色 / 作品分组）"
-                name: "categories"
-                widget: "list"
-                required: false
-                summary: "{{fields.name}}"
-                fields:
-                  - { label: "分类名（角色 / 作品）", name: "name", widget: "string" }
-                  - { label: "封面图（可空）", name: "cover", widget: "image", required: false }
-                  - label: "视频（可多条）"
-                    name: "videos"
-                    widget: "list"
-                    required: false
-                    field: { label: "视频文件", name: "file", widget: "file" }
-                  - label: "图片（可多张）"
-                    name: "images"
-                    widget: "list"
-                    required: false
-                    field: { label: "图片", name: "image", widget: "image" }
 
   # 5. 素材群
   - name: "material"
@@ -187,4 +163,27 @@ collections:
                 widget: "list"
                 required: false
                 field: { label: "图片", name: "image", widget: "image" }
+              - label: "群内视频（可多条，自动循环播放）"
+                name: "videos"
+                widget: "list"
+                required: false
+                field: { label: "视频文件", name: "file", widget: "file" }
+              - { label: "价格（如 50 元）", name: "price", widget: "string", required: false }
+              - label: "详细分类（只填角色名，前台是纯文字）"
+                name: "categories"
+                widget: "list"
+                required: false
+                summary: "{{fields.name}}"
+                fields:
+                  - { label: "分类名（角色 / 作品）", name: "name", widget: "string" }
+                  - label: "视频（可多条）"
+                    name: "videos"
+                    widget: "list"
+                    required: false
+                    field: { label: "视频文件", name: "file", widget: "file" }
+                  - label: "图片（可多张）"
+                    name: "images"
+                    widget: "list"
+                    required: false
+                    field: { label: "图片", name: "image", widget: "image" }
 
