@@ -348,6 +348,11 @@
             <div class="cat-grid" id="materialCatList"></div>
         </div>
 
+        <div class="info-card" id="materialGroupCard" style="display:none">
+            <h3 class="info-title"><span class="star">★</span> 群内素材图与视频</h3>
+            <div class="mat-media" id="materialGroupGrid"></div>
+        </div>
+
         <div class="info-card" id="materialPreviewCard" style="display:none">
             <h3 class="info-title"><span class="star">★</span> 更多视频和图片预览</h3>
             <div class="mat-media" id="materialPreviewGrid"></div>
@@ -853,11 +858,10 @@ function renderMaterialCats(){
 function openMaterial(idx){
     const d = MATERIALS[idx];
     if (!d) return;
-    const imgs = [];
-    if (d.cover) imgs.push(d.cover);
+    const galleryImgs = [];
     (d.gallery || []).forEach(g => {
         const v = typeof g === "string" ? g : (g && (g.image || g.url || g.src)) || "";
-        if (v) imgs.push(v);
+        if (v) galleryImgs.push(v);
     });
     const innerVids = [];
     if (d.videoFile) innerVids.push(d.videoFile);
@@ -867,20 +871,36 @@ function openMaterial(idx){
     });
     const mainVid = d.videoEmbed && !isVideoFile(d.videoEmbed) ? d.videoEmbed : (innerVids[0] || "");
     const restVids = d.videoEmbed && !isVideoFile(d.videoEmbed) ? innerVids : innerVids.slice(1);
+    // 顶部只放主封面：优先主视频，其次封面图
+    const coverImg = d.cover || "";
     document.getElementById("materialDetailMedia").innerHTML =
-        (mainVid ? videoBlock(mainVid).replace('preview-video', 'material-video') : "") +
-        restVids.map(v => videoBlock(v).replace('preview-video', 'material-video')).join("") +
-        (imgs.length ? `<div class="gallery">${imgs.map((g,i) => `<img src="${esc(g)}" data-g="${i}" loading="lazy">`).join("")}</div>` : "");
-    const hasMedia = !!((mainVid || restVids.length) || imgs.length);
+        mainVid ? videoBlock(mainVid).replace('preview-video', 'material-video')
+                : (coverImg ? `<img src="${esc(coverImg)}" alt="">` : "");
+    const hasMedia = !!(mainVid || coverImg);
     const mWrap = document.querySelector("#view-material .detail-wrap");
     if (mWrap) mWrap.classList.add("single");
     document.getElementById("materialDetailInfo").innerHTML = `
         <h2>★ ${esc(d.name)}</h2>
         <p>${esc(d.desc)}</p>
         ${d.price ? `<div class="meta" style="margin-top:10px"><span class="tag price-tag">${esc(d.price)}</span></div>` : ""}`;
-    document.querySelectorAll("#materialDetailMedia [data-g]").forEach(im => {
-        im.onclick = () => { lbList = imgs; openLightbox(Number(im.dataset.g)); };
-    });
+    // 群内素材图 + 群内视频（放在详细分类下方）
+    const gCard = document.getElementById("materialGroupCard");
+    const gGrid = document.getElementById("materialGroupGrid");
+    if (gCard && gGrid){
+        const hasGroup = galleryImgs.length + restVids.length;
+        if (!hasGroup){
+            gCard.style.display = "none";
+            gGrid.innerHTML = "";
+        } else {
+            gCard.style.display = "";
+            gGrid.innerHTML =
+                restVids.map(v => videoBlock(v)).join("") +
+                galleryImgs.map((g, i) => `<img src="${esc(g)}" data-g="${i}" loading="lazy" alt="">`).join("");
+            gGrid.querySelectorAll("img[data-g]").forEach(im => {
+                im.onclick = () => { lbList = galleryImgs; openLightbox(Number(im.dataset.g)); };
+            });
+        }
+    }
     currentMaterial = d;
     materialKw = "";
     materialActiveCat = "";
