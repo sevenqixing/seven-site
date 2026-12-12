@@ -103,6 +103,17 @@
         .card-media{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--blue-soft)}
         .card-media.ph{display:flex;align-items:center;justify-content:center;color:var(--ink-soft);font-size:12px}
         .card-media.card-video{pointer-events:none;object-fit:cover}
+        .price-tag{background:linear-gradient(135deg,var(--pink),var(--pink-soft))!important;color:#8a3b5c!important;font-weight:700}
+        .material-tools{margin-top:26px}
+        .mat-block{margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+        .mat-block-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+        .mat-block-head h4{font-size:15px;color:var(--nav-text);font-weight:700}
+        .mat-media{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+        .mat-media img,.mat-media video{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;background:#000}
+        .mat-media img{cursor:zoom-in}
+        .mat-media .preview-video{margin:0}
+        .mat-media .preview-video video{border-radius:12px}
+        .mat-empty{color:var(--ink-soft);font-size:13px;padding:8px 0;grid-column:1/-1}
         .card-body{padding:16px}
         .card-body h3{font-size:17px;margin-bottom:6px}
         .card-body .card-sub{font-size:13px;color:var(--accent);margin-bottom:6px}
@@ -250,6 +261,10 @@
                 <h2><span class="star">★</span> <span id="materialTitle">素材群</span></h2>
                 <p id="materialDesc">群内素材预览如下。</p>
             </div>
+            <div class="info-card notice" id="materialNoticeCard" style="display:none">
+                <h3 class="info-title"><span class="star">★</span> <span id="materialNoticeTitle">必看</span></h3>
+                <ul class="notice-rows" id="materialNoticeItems"></ul>
+            </div>
             <div class="grid" id="materialList"></div>
         </div>
     </section>
@@ -309,6 +324,16 @@
         <div class="detail-wrap">
             <div class="detail-media" id="materialDetailMedia"></div>
             <div class="detail-info" id="materialDetailInfo"></div>
+        </div>
+        <div class="material-tools">
+            <div class="search-bar">
+                <input type="text" id="materialSearch" placeholder="搜索角色 / 分类...">
+            </div>
+            <div class="chip-group">
+                <div class="chip-label"><span id="materialCatTitle">详细分类</span></div>
+                <div class="chips" id="materialCatChips"></div>
+            </div>
+            <div id="materialCatBody"></div>
         </div>
     </div>
 </div>
@@ -517,6 +542,14 @@ function renderSite(){
     if (SITE.footerText){
         document.getElementById("siteFooter").innerHTML = '<span class="star">★</span> ' + esc(SITE.footerText);
     }
+    const mnCard = document.getElementById("materialNoticeCard");
+    const mnUl = document.getElementById("materialNoticeItems");
+    const mNotices = listStr(SITE.materialNotices);
+    if (mnCard && mnUl){
+        mnCard.style.display = mNotices.length ? "" : "none";
+        mnUl.innerHTML = mNotices.map(n => `<li>${esc(n)}</li>`).join("");
+    }
+    setText("materialNoticeTitle", SITE.materialNoticeTitle || "必看");
 }
 
 function renderPrices(){
@@ -657,10 +690,94 @@ function renderMaterials(){
             <div class="card-body">
                 <h3>${esc(m.name)}</h3>
                 <p>${esc(m.desc)}</p>
-                <div class="meta"><span class="tag">${m.gallery.length} 张预览</span></div>
+                <div class="meta">${m.price ? `<span class="tag price-tag">¥ ${esc(m.price)}</span>` : ""}<span class="tag">${matCount(m)} 个预览</span></div>
             </div>
         </div>`).join("");
     wrap.querySelectorAll(".card").forEach(el => el.onclick = () => openMaterial(Number(el.dataset.idx)));
+}
+
+let currentMaterial = null;
+let materialKw = "";
+
+function normMedia(arr, key){
+    return (arr || []).map(x => typeof x === "string" ? x : (x && (x[key] || x.file || x.image || x.url || x.src)) || "").filter(Boolean);
+}
+function matCount(m){
+    if (!m) return 0;
+    let n = normMedia(m.gallery, "image").length + normMedia(m.videos, "file").length + (m.videoFile ? 1 : 0);
+    (m.categories || []).forEach(c => {
+        n += normMedia(c && c.videos, "file").length + normMedia(c && c.images, "image").length;
+    });
+    return n;
+}
+function materialCatList(m){
+    const cats = (m.categories || []).map(c => ({
+        name: (c && c.name) || "",
+        cover: (c && c.cover) || "",
+        videos: normMedia(c && c.videos, "file"),
+        images: normMedia(c && c.images, "image")
+    })).filter(c => c.name);
+    if (cats.length) return cats;
+    return [{
+        name: "全部素材",
+        cover: "",
+        videos: normMedia(m.videos, "file"),
+        images: normMedia(m.gallery, "image")
+    }];
+}
+function renderMaterialCats(){
+    const body = document.getElementById("materialCatBody");
+    const chips = document.getElementById("materialCatChips");
+    const d = currentMaterial;
+    if (!body || !d) return;
+    const all = materialCatList(d);
+    const kw = materialKw.trim().toLowerCase();
+    const shown = kw ? all.filter(c => c.name.toLowerCase().includes(kw)) : all;
+
+    if (chips){
+        chips.innerHTML = `<a class="chip ${kw ? "" : "active"}" data-cat="__all">全部</a>` +
+            all.map(c => `<a class="chip ${kw && kw === c.name.toLowerCase() ? "active" : ""}" data-cat="${esc(c.name)}">${esc(c.name)}</a>`).join("");
+        chips.querySelectorAll(".chip").forEach(ch => {
+            ch.onclick = () => {
+                const v = ch.dataset.cat;
+                materialKw = (v === "__all") ? "" : v;
+                const inp = document.getElementById("materialSearch");
+                if (inp) inp.value = materialKw;
+                renderMaterialCats();
+            };
+        });
+    }
+
+    if (!shown.length){
+        body.innerHTML = `<p class="mat-empty">没有匹配的角色，换个关键词试试。</p>`;
+        return;
+    }
+
+    body.innerHTML = shown.map((c, gi) => `
+        <div class="mat-block">
+            <div class="mat-block-head"><h4><span class="star">✦</span> ${esc(c.name)}</h4></div>
+            <div class="mat-media">
+                ${c.videos.map(v => videoBlock(v).replace("preview-video", "preview-video")).join("")}
+                ${c.images.map((src, i) => `<img src="${esc(src)}" data-mat="${gi}-${i}" loading="lazy" alt="">`).join("")}
+                ${(!c.videos.length && !c.images.length) ? `<p class="mat-empty">该分类还没有素材。</p>` : ""}
+            </div>
+        </div>`).join("");
+
+    const flat = [];
+    shown.forEach((c, gi) => c.images.forEach((src, i) => flat.push(src)));
+    body.querySelectorAll("img[data-mat]").forEach(im => {
+        im.onclick = () => {
+            const key = im.dataset.mat;
+            let idx = 0, n = 0;
+            shown.some((c, gi) => {
+                if (c.images.length && key.startsWith(gi + "-")){ idx = n + Number(key.split("-")[1]); return true; }
+                n += c.images.length;
+                return false;
+            });
+            lbList = flat;
+            openLightbox(Math.max(0, idx));
+        };
+    });
 }
 
 function openMaterial(idx){
@@ -693,6 +810,15 @@ function openMaterial(idx){
     document.querySelectorAll("#materialDetailMedia [data-g]").forEach(im => {
         im.onclick = () => { lbList = imgs; openLightbox(Number(im.dataset.g)); };
     });
+    currentMaterial = d;
+    materialKw = "";
+    const mInp = document.getElementById("materialSearch");
+    if (mInp){
+        mInp.value = "";
+        mInp.oninput = () => { materialKw = mInp.value; renderMaterialCats(); };
+    }
+    setText("materialCatTitle", d.catTitle || "详细分类");
+    renderMaterialCats();
     show("view-material");
 }
 
