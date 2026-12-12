@@ -8,5 +8,25 @@
 </head>
 <body>
   <script src="https://unpkg.com/decap-cms@^3.1.0/dist/decap-cms.js"></script>
+  <script src="https://unpkg.com/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+  <script>
+    // 每次打开后台都重新拉取最新 config.yml，避免浏览器缓存导致新字段看不到
+    (function () {
+      function boot(txt) {
+        try {
+          var cfg = window.jsyaml.load(txt);
+          CMS.init({ config: cfg });
+        } catch (e) {
+          console.error("config parse failed", e);
+        }
+      }
+      fetch("./config.yml?v=" + Date.now(), { cache: "no-store" })
+        .then(function (r) { return r.text(); })
+        .then(boot)
+        .catch(function () {
+          fetch("./config.yml").then(function (r) { return r.text(); }).then(boot);
+        });
+    })();
+  </script>
 </body>
 </html>
