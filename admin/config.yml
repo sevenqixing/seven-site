@@ -172,9 +172,6 @@ collections:
                 required: false
                 field: { label: "视频文件", name: "file", widget: "file" }
               - { label: "价格（如 50 元）", name: "price", widget: "string", required: false }
-              - { label: "本群·详细分类标题（可空，默认 详细分类）", name: "catTitle", widget: "string", required: false }
-              - { label: "本群·群内预览标题（可空，默认 群内预览）", name: "groupTitle", widget: "string", required: false }
-              - { label: "本群·更多预览标题（可空，默认 更多视频和图片预览）", name: "previewTitle", widget: "string", required: false }
               - label: "详细分类（只填角色名，前台是纯文字）"
                 name: "categories"
                 widget: "list"
