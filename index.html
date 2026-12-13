@@ -655,7 +655,8 @@ function cardVideoSrc(item){
 function cardMedia(item){
     const v = cardVideoSrc(item);
     if (v){
-        return `<video class="card-media card-video" src="${esc(v)}" muted loop playsinline autoplay preload="metadata"></video>`;
+        const poster = item.cover ? ` poster="${esc(item.cover)}"` : "";
+        return `<video class="card-media card-video" src="${esc(v)}"${poster} muted loop playsinline autoplay preload="none"></video>`;
     }
     if (item.cover) return `<img class="card-media" src="${esc(item.cover)}" alt="" loading="lazy">`;
     return `<div class="card-media ph">暂无封面</div>`;
@@ -693,7 +694,7 @@ function isVideoFile(u){
 function videoBlock(v){
     if (!v) return "";
     if (!/^https?:/i.test(v) || isVideoFile(v)){
-        return `<div class="preview-video"><video class="auto-video" src="${esc(v)}" controls autoplay muted loop playsinline preload="metadata" style="width:100%;border-radius:14px;background:#000"></video></div>`;
+        return `<div class="preview-video"><video class="auto-video" src="${esc(v)}" controls autoplay muted loop playsinline preload="none" style="width:100%;border-radius:14px;background:#000"></video></div>`;
     }
     return `<div class="preview-video"><iframe src="${esc(v)}" allowfullscreen></iframe></div>`;
 }
@@ -1106,6 +1107,10 @@ document.getElementById("materialBackBtn").onclick = showList;
             entries.forEach(function(e){
                 const v = e.target;
                 if (e.isIntersecting){
+                    if (v.getAttribute("preload") === "none"){
+                        v.setAttribute("preload", "metadata");
+                        try { v.load(); } catch(_) {}
+                    }
                     const pr = v.play();
                     if (pr && pr.catch) pr.catch(function(){});
                 } else {
