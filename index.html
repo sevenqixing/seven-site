@@ -915,6 +915,8 @@ function openMaterial(idx){
         mInp.oninput = () => { materialKw = mInp.value; renderMaterialCats(); };
     }
     setText("materialCatTitle", d.catTitle || SITE.materialCatTitle || "详细分类");
+    setText("materialGroupTitle", d.groupTitle || SITE.materialGroupTitle || "群内预览");
+    setText("materialPreviewTitle", d.previewTitle || SITE.materialPreviewTitle || "更多视频和图片预览");
     renderMaterialCats();
     show("view-material");
 }
