@@ -1,7 +1,7 @@
 {
   "items": [
     {
-      "title": "百搭CC1",
+      "title": "26色",
       "category": "国漫调色",
       "cover": "/seven-site/images/uploads/九宫格1【26色像】.png",
       "videoFile": "/seven-site/images/uploads/九宫格1【26色像】.mp4",
@@ -15,11 +15,16 @@
       "hidden": false
     },
     {
-      "title": "七星CC3",
+      "title": "辉光",
       "category": "漫剧调色",
       "cover": "",
-      "videoFile": "",
+      "videoFile": "/seven-site/images/uploads/九宫格.mp4",
       "hidden": false
+    },
+    {
+      "hidden": false,
+      "title": "百搭CC1",
+      "videoFile": "/seven-site/images/uploads/九宫格【百搭cc1】.mp4"
     }
   ]
 }
