@@ -112,7 +112,7 @@ collections:
             summary: "{{fields.title}}"
             fields:
               - { label: "CC 名称（如 七星CC1）", name: "title", widget: "string" }
-              - { label: "调色类型（如 国漫调色）", name: "category", widget: "string", required: false }
+              - { label: "调色类型（可填多个，用、分隔，如 国漫调色、漫剧调色）", name: "category", widget: "string", required: false }
               - { label: "封面图", name: "cover", widget: "image", required: false }
               - { label: "视频文件（MP4，可空）", name: "videoFile", widget: "file", required: false }
               - { label: "隐藏（不显示在前台）", name: "hidden", widget: "boolean", required: false, default: false }
