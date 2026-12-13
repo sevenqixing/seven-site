@@ -699,14 +699,30 @@
       "videoEmbed": ""
     },
     {
-      "name": "斗罗大陆单独素材群",
-      "desc": "斗罗分集高清片源、人物特写与打斗 cut。",
+      "hidden": false,
+      "name": "沧元图素材群",
+      "price": "20 元"
+    },
+    {
+      "name": "斗罗大陆素材群",
+      "desc": "",
       "cover": "",
       "videoEmbed": "",
       "gallery": [],
       "price": "20 元",
       "videos": [],
       "categories": []
+    },
+    {
+      "hidden": false,
+      "name": "光阴之外素材群",
+      "price": "20 元"
+    },
+    {
+      "hidden": false,
+      "name": "斩神素材群",
+      "desc": "第一季、第二季\n包剧场版",
+      "price": "20 元"
     }
   ]
 }
