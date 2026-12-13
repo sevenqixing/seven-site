@@ -2,53 +2,11 @@
   "items": [
     {
       "preset": "百搭CC1",
-      "anime": "沧元图",
-      "cover": "",
-      "videoEmbed": "",
-      "gallery": []
-    },
-    {
-      "preset": "百搭CC1",
       "anime": "斗罗大陆",
       "cover": "",
       "videoEmbed": "",
       "gallery": [],
-      "videoFile": "/seven-site/images/uploads/.gitkeep"
-    },
-    {
-      "preset": "七星CC1",
-      "anime": "斗罗大陆",
-      "cover": "",
-      "videoEmbed": "",
-      "gallery": []
-    },
-    {
-      "preset": "七星CC2",
-      "anime": "斗罗大陆",
-      "cover": "",
-      "videoEmbed": "",
-      "gallery": []
-    },
-    {
-      "preset": "七星CC2",
-      "anime": "神印王座",
-      "cover": "",
-      "videoEmbed": "",
-      "gallery": []
-    },
-    {
-      "preset": "七星CC3",
-      "anime": "秦时明月",
-      "cover": "",
-      "videoEmbed": "",
-      "gallery": []
-    },
-    {
-      "preset": "七星CC3",
-      "anime": "诛仙",
-      "cover": "",
-      "videoEmbed": "",
-      "gallery": []
+      "videoFile": "/seven-site/images/uploads/斗罗大陆四宫格【百搭cc1】.mp4"
     }
   ]
 }
