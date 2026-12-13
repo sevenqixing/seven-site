@@ -351,7 +351,7 @@
         </div>
 
         <div class="info-card" id="materialGroupCard" style="display:none">
-            <h3 class="info-title"><span class="star">★</span> <span id="materialGroupTitle">群内预览</span></h3>
+            <h3 class="info-title"><span class="star">★</span> <span id="materialGroupTitle">群内部分预览</span></h3>
             <div class="mat-media" id="materialGroupGrid"></div>
         </div>
 
@@ -606,7 +606,7 @@ function renderSite(){
         mnUl.innerHTML = mNotices.map(n => `<li>${esc(n)}</li>`).join("");
     }
     setText("materialNoticeTitle", SITE.materialNoticeTitle || "必看");
-    setText("materialGroupTitle", SITE.materialGroupTitle || "群内预览");
+    setText("materialGroupTitle", SITE.materialGroupTitle || "群内部分预览");
     setText("materialPreviewTitle", SITE.materialPreviewTitle || "更多视频和图片预览");
     setText("materialCatTitle", SITE.materialCatTitle || "详细分类");
 }
@@ -914,9 +914,9 @@ function openMaterial(idx){
         mInp.value = "";
         mInp.oninput = () => { materialKw = mInp.value; renderMaterialCats(); };
     }
-    setText("materialCatTitle", d.catTitle || SITE.materialCatTitle || "详细分类");
-    setText("materialGroupTitle", d.groupTitle || SITE.materialGroupTitle || "群内预览");
-    setText("materialPreviewTitle", d.previewTitle || SITE.materialPreviewTitle || "更多视频和图片预览");
+    setText("materialCatTitle", SITE.materialCatTitle || "详细分类");
+    setText("materialGroupTitle", SITE.materialGroupTitle || "群内部分预览");
+    setText("materialPreviewTitle", SITE.materialPreviewTitle || "更多视频和图片预览");
     renderMaterialCats();
     show("view-material");
 }
