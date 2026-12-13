@@ -652,10 +652,13 @@ function cardVideoSrc(item){
     if (!v) return "";
     return isVideoFile(v) ? v : "";
 }
-function cardMedia(item){
+function cardMedia(item, mode){
     const v = cardVideoSrc(item);
     if (v){
         const poster = item.cover ? ` poster="${esc(item.cover)}"` : "";
+        if (mode === "once"){
+            return `<video class="card-media card-video once" src="${esc(v)}"${poster} muted playsinline preload="none"></video>`;
+        }
         return `<video class="card-media card-video" src="${esc(v)}"${poster} muted loop playsinline autoplay preload="none"></video>`;
     }
     if (item.cover) return `<img class="card-media" src="${esc(item.cover)}" alt="" loading="lazy">`;
@@ -938,8 +941,10 @@ function presetByTitle(title){ return CCS.find(p => p.title === title); }
 
 function renderChips(){
     const cats = ["all", ...new Set(CCS.flatMap(p => p.category).filter(Boolean))];
+    const typeCount = { all: CCS.length };
+    CCS.forEach(p => p.category.forEach(c => { typeCount[c] = (typeCount[c] || 0) + 1; }));
     document.getElementById("typeChips").innerHTML = cats.map(c =>
-        `<a class="chip ${activeCategory === c ? "active" : ""}" data-cat="${esc(c)}">${c === "all" ? "全部类型" : esc(c)}</a>`).join("");
+        `<a class="chip ${activeCategory === c ? "active" : ""}" data-cat="${esc(c)}">${c === "all" ? "全部类型" : esc(c)} <span class="count">${typeCount[c] || 0}</span></a>`).join("");
     document.querySelectorAll("#typeChips .chip").forEach(c => c.onclick = () => {
         activeCategory = c.dataset.cat; renderChips(); filterPresets();
     });
@@ -949,8 +954,10 @@ function renderChips(){
         `<a class="chip" data-anime-mode="reset">全部CC <span class="count">${CCS.length}</span></a>`;
     document.querySelector("#allChipWrap .chip").onclick = () => { activeCategory = "all"; document.getElementById("searchInput").value = ""; renderChips(); filterPresets(); };
 
+    const animeCount = {};
+    ANIMES.forEach(x => { animeCount[x.anime] = (animeCount[x.anime] || 0) + 1; });
     document.getElementById("animeChips").innerHTML = allAnimes.map(t =>
-        `<a class="chip" data-anime="${esc(t)}">${esc(t)}</a>`).join("") || `<span style="font-size:13px;color:var(--ink-soft)">后台添加预览后这里会出现动漫</span>`;
+        `<a class="chip" data-anime="${esc(t)}">${esc(t)} <span class="count">${animeCount[t] || 0}</span></a>`).join("") || `<span style="font-size:13px;color:var(--ink-soft)">后台添加预览后这里会出现动漫</span>`;
     document.querySelectorAll("#animeChips .chip").forEach(c => c.onclick = () => openAnime(c.dataset.anime));
 }
 
@@ -962,7 +969,7 @@ function renderPresetGrid(list){
     }
     wrap.innerHTML = list.map(p => `
         <div class="card" data-title="${esc(p.title)}">
-            ${cardMedia(p)}
+            ${cardMedia(p, "once")}
             <div class="card-body">
                 <h3>${esc(p.title)}</h3>
                 <p class="card-sub">${esc(p.category.join(" · "))}</p>
@@ -1009,7 +1016,7 @@ function renderDetailGroups(list){
             <div class="related-grid">
                 ${groups[t].map(i => `
                     <div class="card" data-anime="${esc(i.anime)}">
-                        ${cardMedia(i)}
+                        ${cardMedia(i, "once")}
                         <div class="card-body">
                             <div class="detail-go">查看 ${esc(presetTitle)} 全部预览</div>
                             <div class="card-foot anime-other">${esc(t)} 其他调色</div>
@@ -1043,7 +1050,7 @@ function openAnime(anime, kw){
             const cover = x.cover || p.cover;
             return `
                 <div class="card" data-preset="${esc(x.preset)}">
-                    ${cardMedia({cover: cover, videoFile: x.videoFile || p.videoFile || "", videoEmbed: x.videoEmbed || ""})}
+                    ${cardMedia({cover: cover, videoFile: x.videoFile || p.videoFile || "", videoEmbed: x.videoEmbed || ""}, "once")}
                     <div class="card-body">
                         <h3>${esc(x.preset)}</h3>
                         <p>${(p.category && p.category.length) ? esc(p.category.join(" · ")) : ""}</p>
@@ -1107,6 +1114,8 @@ document.getElementById("materialBackBtn").onclick = showList;
             entries.forEach(function(e){
                 const v = e.target;
                 if (e.isIntersecting){
+                    const once = v.classList.contains("once");
+                    if (once && v.dataset.done === "1") return;   // 已播完：停在最后一帧
                     if (v.getAttribute("preload") === "none"){
                         v.setAttribute("preload", "metadata");
                         try { v.load(); } catch(_) {}
@@ -1119,12 +1128,30 @@ document.getElementById("materialBackBtn").onclick = showList;
             });
         }, { threshold: 0.15 });
     }
+    function replay(v){
+        v.dataset.done = "";
+        try { v.currentTime = 0; } catch(_) {}
+        const pr = v.play();
+        if (pr && pr.catch) pr.catch(function(){});
+    }
+    function bindHover(v){
+        const card = v.closest(".card");
+        if (!card || card.dataset.hoverBound) return;
+        card.dataset.hoverBound = "1";
+        card.addEventListener("mouseenter", function(){ replay(v); });
+        card.addEventListener("touchstart", function(){ replay(v); }, { passive: true });
+    }
     function scan(){
         const list = document.querySelectorAll("video.card-video:not([data-io]), video.auto-video:not([data-io])");
         list.forEach(function(v){
             v.setAttribute("data-io", "1");
             v.muted = true;
-            v.loop = true;
+            const once = v.classList.contains("once");
+            if (!once) v.loop = true;
+            if (once){
+                bindHover(v);
+                v.addEventListener("ended", function(){ v.dataset.done = "1"; });
+            }
             if (io) io.observe(v);
             else {
                 const pr = v.play();
