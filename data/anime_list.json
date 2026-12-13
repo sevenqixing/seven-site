@@ -3,16 +3,17 @@
     {
       "preset": "百搭CC1",
       "anime": "沧元图",
-      "cover": "/seven-site/images/uploads/九宫格1【26色像】.png",
+      "cover": "",
       "videoEmbed": "",
       "gallery": []
     },
     {
       "preset": "百搭CC1",
       "anime": "斗罗大陆",
-      "cover": "/seven-site/images/uploads/九宫格1【26色像】.png",
+      "cover": "",
       "videoEmbed": "",
-      "gallery": []
+      "gallery": [],
+      "videoFile": "/seven-site/images/uploads/斗罗大陆四宫格【26色像】.mp4"
     },
     {
       "preset": "七星CC1",
