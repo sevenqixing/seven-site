@@ -432,7 +432,7 @@ function assetUrl(src){
 }
 function normCats(v){
     if (!v) return [];
-    const arr = Array.isArray(v) ? v : String(v).split(/[、,，\/|]/);
+    const arr = Array.isArray(v) ? v : String(v).split(/[、,，.。;；:：\/|\s]+/);
     return arr.map(s => (typeof s === "string" ? s : (s && (s.text || s.type || s.name)) || "").trim()).filter(Boolean);
 }
 function esc(s){
