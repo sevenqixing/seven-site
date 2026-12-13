@@ -701,28 +701,34 @@
     {
       "hidden": false,
       "name": "沧元图素材群",
-      "price": "20 元"
+      "price": "20 元",
+      "videoFile": "/seven-site/images/uploads/沧元图.mp4",
+      "desc": "包剧场版\n懒得做预览了就这样吧"
     },
     {
-      "name": "斗罗大陆素材群",
-      "desc": "",
-      "cover": "",
-      "videoEmbed": "",
-      "gallery": [],
       "price": "20 元",
+      "name": "斗罗大陆素材群",
+      "desc": "包后面出的神界传说和9528\n懒得做预览了就这样吧",
+      "gallery": [],
+      "videoFile": "/seven-site/images/uploads/斗罗大陆.mp4",
+      "cover": "",
       "videos": [],
-      "categories": []
+      "categories": [],
+      "videoEmbed": ""
     },
     {
       "hidden": false,
       "name": "光阴之外素材群",
-      "price": "20 元"
+      "price": "20 元",
+      "videoFile": "/seven-site/images/uploads/光阴之外-2-.mp4",
+      "desc": "懒得做预览了就这样吧"
     },
     {
       "hidden": false,
       "name": "斩神素材群",
       "desc": "第一季、第二季\n包剧场版",
-      "price": "20 元"
+      "price": "20 元",
+      "videoFile": "/seven-site/images/uploads/斩神-1-.mp4"
     }
   ]
 }
