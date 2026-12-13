@@ -84,6 +84,7 @@
         .chip{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:8px 15px;font-size:13px;color:var(--ink);cursor:pointer;text-decoration:none;transition:all .18s}
         .chip:hover{background:var(--pink-soft);border-color:var(--accent);color:var(--accent);transform:translateY(-2px);box-shadow:0 6px 14px rgba(201,111,151,.18)}
         .chip .count{font-size:11px;color:var(--ink-soft)}
+        .play-tip{margin:10px 2px 2px;font-size:12px;line-height:1.7;color:var(--ink-soft);letter-spacing:.2px}
         .chip.active{background:var(--pink);color:#fff;border-color:var(--pink)}
         .chip.active .count{color:#fff}
 
@@ -318,6 +319,7 @@
             <div class="search-bar">
                 <input type="text" id="searchInput" placeholder="搜索调色名称 / 动漫...">
             </div>
+            <p class="play-tip">卡片进入视野会先播放一次，播完停在最后一帧。想再看：电脑把鼠标移到卡片上，手机 / 平板长按卡片即可重播。</p>
             <div class="grid" id="colorList"></div>
         </div>
     </section>
@@ -543,12 +545,20 @@ async function loadAll(){
 // ================= 视图切换 =================
 const viewList = document.getElementById("view-list");
 const views = ["view-material","view-detail","view-anime","view-preview"];
-function show(id){
+let listScrollY = 0;
+function show(id, opts){
+    opts = opts || {};
+    if (viewList.classList.contains("active")) listScrollY = window.scrollY;
     viewList.classList.toggle("active", id === "view-list");
     views.forEach(v => document.getElementById(v).classList.toggle("active", v === id));
-    window.scrollTo({top:0});
+    const y = (id === "view-list" && opts.keep) ? listScrollY : 0;
+    window.scrollTo({top: y});
+    if (y){
+        requestAnimationFrame(function(){ window.scrollTo({top: y}); });
+        setTimeout(function(){ window.scrollTo({top: y}); }, 260);
+    }
 }
-function showList(){ show("view-list"); }
+function showList(){ show("view-list", {keep:true}); }
 
 // ================= 全局文案 =================
 function listStr(arr){
@@ -718,7 +728,7 @@ function openPreview(item, title, returnView){
     previewBody.querySelectorAll("[data-lb]").forEach(im => im.onclick = () => openLightbox(Number(im.dataset.lb)));
     show("view-preview");
 }
-document.getElementById("previewBackBtn").onclick = () => show(previewReturn || "view-list");
+document.getElementById("previewBackBtn").onclick = () => show(previewReturn || "view-list", {keep:true});
 
 function openLightbox(i){ lbIndex = i; renderLightbox(); lightbox.classList.add("open"); }
 function renderLightbox(){
@@ -1084,7 +1094,7 @@ document.getElementById("mainNav").addEventListener("click", e => {
     const link = e.target.closest("a[data-target]");
     if (!link) return;
     e.preventDefault();
-    showList();
+    show("view-list");
     const target = link.dataset.target;
     if (target === "home"){ window.scrollTo({top:0, behavior:"smooth"}); return; }
     const el = document.getElementById(target);
@@ -1139,8 +1149,31 @@ document.getElementById("materialBackBtn").onclick = showList;
         if (!card || card.dataset.hoverBound) return;
         card.dataset.hoverBound = "1";
         card.addEventListener("mouseenter", function(){ replay(v); });
-        card.addEventListener("touchstart", function(){ replay(v); }, { passive: true });
+        let lpTimer = null;
+        card.addEventListener("touchstart", function(){
+            if (lpTimer) clearTimeout(lpTimer);
+            lpTimer = setTimeout(function(){
+                card.dataset.longPress = "1";
+                replay(v);
+            }, 550);
+        }, { passive: true });
+        ["touchend", "touchmove", "touchcancel"].forEach(function(ev){
+            card.addEventListener(ev, function(){
+                if (lpTimer){ clearTimeout(lpTimer); lpTimer = null; }
+                if (ev !== "touchend") card.dataset.longPress = "";
+                else setTimeout(function(){ card.dataset.longPress = ""; }, 400);
+            }, { passive: true });
+        });
     }
+    // 长按重播后，这一次的 click 不跳详情
+    document.addEventListener("click", function(e){
+        const card = e.target && e.target.closest ? e.target.closest(".card") : null;
+        if (card && card.dataset.longPress === "1"){
+            e.preventDefault();
+            e.stopPropagation();
+            card.dataset.longPress = "";
+        }
+    }, true);
     function scan(){
         const list = document.querySelectorAll("video.card-video:not([data-io]), video.auto-video:not([data-io])");
         list.forEach(function(v){
