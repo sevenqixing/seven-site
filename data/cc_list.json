@@ -16,7 +16,7 @@
     },
     {
       "title": "辉光",
-      "category": "漫剧调色",
+      "category": "国漫调色",
       "cover": "",
       "videoFile": "/seven-site/images/uploads/九宫格.mp4",
       "hidden": false
@@ -24,12 +24,14 @@
     {
       "hidden": false,
       "title": "百搭CC1",
-      "videoFile": "/seven-site/images/uploads/九宫格【百搭cc1】.mp4"
+      "videoFile": "/seven-site/images/uploads/九宫格【百搭cc1】.mp4",
+      "category": "国漫调色"
     },
     {
       "hidden": false,
       "title": "漫剧CC1",
-      "videoFile": "/seven-site/images/uploads/九宫格.【漫剧cc1】mp4.mp4"
+      "videoFile": "/seven-site/images/uploads/九宫格.【漫剧cc1】mp4.mp4",
+      "category": "国漫调色  漫剧调色"
     }
   ]
 }
