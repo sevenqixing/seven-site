@@ -430,6 +430,11 @@ function assetUrl(src){
     if (location.hostname.endsWith("github.io")) return src;
     return src.indexOf(PAGES_PREFIX + "/") === 0 ? src.slice(PAGES_PREFIX.length) : src;
 }
+function normCats(v){
+    if (!v) return [];
+    const arr = Array.isArray(v) ? v : String(v).split(/[、,，\/|]/);
+    return arr.map(s => (typeof s === "string" ? s : (s && (s.text || s.type || s.name)) || "").trim()).filter(Boolean);
+}
 function esc(s){
     return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
@@ -498,7 +503,7 @@ async function loadAll(){
     PRICES = (pricing && pricing.items) || [];
     CCS = ((cc && cc.items) || []).map(x => ({
         title: (x.title || x.name || "").trim(),
-        category: (x.category || "").trim(),
+        category: normCats(x.category),
         price: (x.price || "").toString().trim(),
         duration: (x.duration || "").toString().trim(),
         cover: assetUrl(x.cover || ""),
@@ -931,7 +936,7 @@ function presetsOfAnime(anime){ return ANIMES.filter(x => x.anime === anime); }
 function presetByTitle(title){ return CCS.find(p => p.title === title); }
 
 function renderChips(){
-    const cats = ["all", ...new Set(CCS.map(p => p.category).filter(Boolean))];
+    const cats = ["all", ...new Set(CCS.flatMap(p => p.category).filter(Boolean))];
     document.getElementById("typeChips").innerHTML = cats.map(c =>
         `<a class="chip ${activeCategory === c ? "active" : ""}" data-cat="${esc(c)}">${c === "all" ? "全部类型" : esc(c)}</a>`).join("");
     document.querySelectorAll("#typeChips .chip").forEach(c => c.onclick = () => {
@@ -959,7 +964,7 @@ function renderPresetGrid(list){
             ${cardMedia(p)}
             <div class="card-body">
                 <h3>${esc(p.title)}</h3>
-                <p class="card-sub">${esc(p.category)}</p>
+                <p class="card-sub">${esc(p.category.join(" · "))}</p>
                 <div class="detail-go">查看全部预览</div>
             </div>
         </div>`).join("");
@@ -969,19 +974,19 @@ function renderPresetGrid(list){
 function filterPresets(){
     const kw = (document.getElementById("searchInput").value || "").toLowerCase();
     let res = CCS;
-    if (activeCategory !== "all") res = res.filter(p => p.category === activeCategory);
-    if (kw) res = res.filter(p => p.title.toLowerCase().includes(kw) || (p.category || "").toLowerCase().includes(kw));
+    if (activeCategory !== "all") res = res.filter(p => p.category.includes(activeCategory));
+    if (kw) res = res.filter(p => p.title.toLowerCase().includes(kw) || p.category.some(c => c.toLowerCase().includes(kw)));
     renderPresetGrid(res);
 }
 document.getElementById("searchInput").addEventListener("input", filterPresets);
 
 function openPreset(title){
-    const p = presetByTitle(title) || {title, category:""};
+    const p = presetByTitle(title) || {title, category: []};
     currentPreset = p;
     document.getElementById("detailSearch").value = "";
     document.getElementById("detailTitle").textContent = p.title;
     document.getElementById("detailMeta").innerHTML =
-        (p.category ? `<span>类型 <b>${esc(p.category)}</b></span>` : "");
+        (p.category && p.category.length ? `<span>类型 <b>${esc(p.category.join(" · "))}</b></span>` : "");
     document.getElementById("detailVideo").innerHTML = p.videoFile ? videoBlock(p.videoFile) : "";
     renderDetailGroups(animesOfPreset(p.title));
     show("view-detail");
@@ -1040,7 +1045,7 @@ function openAnime(anime, kw){
                     ${cardMedia({cover: cover, videoFile: x.videoFile || p.videoFile || "", videoEmbed: x.videoEmbed || ""})}
                     <div class="card-body">
                         <h3>${esc(x.preset)}</h3>
-                        <p>${p.category ? esc(p.category) : ""}</p>
+                        <p>${(p.category && p.category.length) ? esc(p.category.join(" · ")) : ""}</p>
                         <div class="detail-go">查看全部预览</div>
                     </div>
                 </div>`;
