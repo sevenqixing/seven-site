@@ -1,7 +1,7 @@
 {
   "items": [
     {
-      "price": "50R",
+      "price": "50r",
       "name": "All-in 国漫素材群",
       "previewTitle": "群内部分预览",
       "desc": "永更\n主更：沧元图、斗罗大陆、光阴之外、斩神\n次更：神印、仙逆\n以上均包含剧场版\n其他看着更：可在下方看具体有什么，需要注意数量有多有少\n主更的就不一一写出来了",
@@ -701,12 +701,12 @@
     {
       "hidden": false,
       "name": "沧元图素材群",
-      "price": "20R",
+      "price": "20r",
       "videoFile": "/seven-site/images/uploads/沧元图.mp4",
       "desc": "包剧场版\n懒得做预览了就这样吧"
     },
     {
-      "price": "20R",
+      "price": "20r",
       "name": "斗罗大陆素材群",
       "desc": "包后面出的神界传说和9528\n懒得做预览了就这样吧",
       "gallery": [],
@@ -719,7 +719,7 @@
     {
       "hidden": false,
       "name": "光阴之外素材群",
-      "price": "20R",
+      "price": "20r",
       "videoFile": "/seven-site/images/uploads/光阴之外-2-.mp4",
       "desc": "懒得做预览了就这样吧"
     },
@@ -727,7 +727,7 @@
       "hidden": false,
       "name": "斩神素材群",
       "desc": "第一季、第二季\n包剧场版",
-      "price": "20R",
+      "price": "20r",
       "videoFile": "/seven-site/images/uploads/斩神-1-.mp4"
     }
   ]
