@@ -95,7 +95,7 @@ collections:
             widget: "list"
             summary: "{{fields.price}} {{fields.name}}"
             fields:
-              - { label: "价格（如 3 元）", name: "price", widget: "string" }
+              - { label: "价格（如 3R）", name: "price", widget: "string" }
               - { label: "说明（如 单次 · 调色）", name: "name", widget: "string" }
 
   # 3. 调色预设 CC
@@ -171,7 +171,7 @@ collections:
                 widget: "list"
                 required: false
                 field: { label: "视频文件", name: "file", widget: "file" }
-              - { label: "价格（如 50 元）", name: "price", widget: "string", required: false }
+              - { label: "价格（如 50R）", name: "price", widget: "string", required: false }
               - label: "详细分类（只填角色名，前台是纯文字）"
                 name: "categories"
                 widget: "list"
