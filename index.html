@@ -494,9 +494,42 @@ let ANIMES = [];    // 每套预设 × 每个动漫的预览
 let MATERIALS = []; // 素材群
 let REPAIRS = [];   // 画质修复
 
+const CC_REPO = "sevenqixing/seven-site";
+function ccCacheGet(){
+    try{
+        const raw = localStorage.getItem("ccIndexCache");
+        if (!raw) return null;
+        const o = JSON.parse(raw);
+        if (!o || !o.t || (Date.now() - o.t) > 30 * 60 * 1000) return null;
+        return o.files || null;
+    }catch(e){ return null; }
+}
+function ccCacheSet(files){
+    try{ localStorage.setItem("ccIndexCache", JSON.stringify({t: Date.now(), files: files})); }catch(e){}
+}
+// 直接问 GitHub 目录里有哪些 CC 文件：后台新建的条目也能被认出来（缓存 30 分钟，避免 API 限流）
+async function ccFilesRemote(){
+    const cached = ccCacheGet();
+    if (cached && cached.length) return cached;
+    try{
+        const res = await fetch("https://api.github.com/repos/" + CC_REPO + "/contents/data/cc?ref=main", {cache: "no-store"});
+        if (!res.ok) return [];
+        const list = await res.json();
+        if (!Array.isArray(list)) return [];
+        const files = list.filter(x => x && x.type === "file" && /\.json$/i.test(x.name)).map(x => x.name);
+        if (files.length) ccCacheSet(files);
+        return files;
+    }catch(e){ return []; }
+}
+
 async function loadCCList(){
     const idx = await loadJSON("./data/cc_index.json", {files: []});
-    const files = (idx && idx.files) || [];
+    const files = ((idx && idx.files) || []).slice();
+    const remote = await Promise.race([
+        ccFilesRemote(),
+        new Promise(r => setTimeout(() => r([]), 2500))
+    ]);
+    remote.forEach(f => { if (files.indexOf(f) < 0) files.push(f); });
     if (!files.length) return await loadJSON("./data/cc_list.json", {items: []});
     const arr = await Promise.all(files.map(f => loadJSON("./data/cc/" + f, null)));
     const clean = arr.filter(Boolean).sort((a, b) =>
