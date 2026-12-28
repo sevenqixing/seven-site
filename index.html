@@ -532,8 +532,8 @@ async function loadCCList(){
     remote.forEach(f => { if (files.indexOf(f) < 0) files.push(f); });
     if (!files.length) return await loadJSON("./data/cc_list.json", {items: []});
     const arr = await Promise.all(files.map(f => loadJSON("./data/cc/" + f, null)));
-    const clean = arr.filter(Boolean).sort((a, b) =>
-        String(a.title || "").localeCompare(String(b.title || ""), "zh-CN", { numeric: true }));
+    // 顺序沿用 cc_index.json 的文件顺序（已按拼音首字母人工排好）
+    return {items: arr.filter(Boolean)};
     return {items: clean};
 }
 
