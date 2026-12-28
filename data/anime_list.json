@@ -1,3 +1,10 @@
 {
-  "items": []
+  "items": [
+    {
+      "hidden": false,
+      "preset": "绚丽CC2",
+      "videoFile": "/seven-site/images/uploads/沧元图.mp4",
+      "anime": "沧元图"
+    }
+  ]
 }
