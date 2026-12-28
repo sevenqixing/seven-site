@@ -108,7 +108,7 @@ collections:
     format: "json"
     identifier_field: "title"
     summary: "{{title}}"
-    media_folder: "images/uploads/cc/{{slug}}"
+    media_folder: "/images/uploads/cc/{{slug}}"
     public_folder: "/seven-site/images/uploads/cc/{{slug}}"
     fields:
       - { label: "CC 名称（如 七星CC1）", name: "title", widget: "string" }
