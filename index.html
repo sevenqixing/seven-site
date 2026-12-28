@@ -494,11 +494,21 @@ let ANIMES = [];    // 每套预设 × 每个动漫的预览
 let MATERIALS = []; // 素材群
 let REPAIRS = [];   // 画质修复
 
+async function loadCCList(){
+    const idx = await loadJSON("./data/cc_index.json", {files: []});
+    const files = (idx && idx.files) || [];
+    if (!files.length) return await loadJSON("./data/cc_list.json", {items: []});
+    const arr = await Promise.all(files.map(f => loadJSON("./data/cc/" + f, null)));
+    const clean = arr.filter(Boolean).sort((a, b) =>
+        String(a.title || "").localeCompare(String(b.title || ""), "zh-CN", { numeric: true }));
+    return {items: clean};
+}
+
 async function loadAll(){
     const [site, pricing, cc, anime, material, repair] = await Promise.all([
         loadJSON("./data/site.json", {}),
         loadJSON("./data/pricing.json", {items:[]}),
-        loadJSON("./data/cc_list.json", {items:[]}),
+        loadCCList(),
         loadJSON("./data/anime_list.json", {items:[]}),
         loadJSON("./data/material_list.json", {items:[]}),
         loadJSON("./data/repair_list.json", {items:[]})

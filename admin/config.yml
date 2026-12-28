@@ -98,24 +98,24 @@ collections:
               - { label: "价格（如 3r）", name: "price", widget: "string" }
               - { label: "说明（如 单次 · 调色）", name: "name", widget: "string" }
 
-  # 3. 调色预设 CC
+  # 3. 调色预设 CC（每套 CC 一条独立文件，各自一个媒体文件夹）
   - name: "cc"
     label: "调色预设 CC"
-    files:
-      - name: "cc_list"
-        label: "CC 总列表"
-        file: "data/cc_list.json"
-        fields:
-          - label: "CC"
-            name: "items"
-            widget: "list"
-            summary: "{{fields.title}}"
-            fields:
-              - { label: "CC 名称（如 七星CC1）", name: "title", widget: "string" }
-              - { label: "调色类型（可填多个，用、分隔，如 国漫调色、漫剧调色）", name: "category", widget: "string", required: false }
-              - { label: "封面图", name: "cover", widget: "image", required: false, hint: "同名文件会被直接覆盖！上传前请把文件名改成「群名-日期-名称」再传" }
-              - { label: "视频文件（MP4，可空）", name: "videoFile", widget: "file", required: false, hint: "同名文件会被直接覆盖！上传前请把文件名改成「群名-日期-名称」再传" }
-              - { label: "隐藏（不显示在前台）", name: "hidden", widget: "boolean", required: false, default: false }
+    label_singular: "CC"
+    folder: "data/cc"
+    create: true
+    extension: "json"
+    format: "json"
+    identifier_field: "title"
+    summary: "{{title}}"
+    media_folder: "images/uploads/cc/{{slug}}"
+    public_folder: "/seven-site/images/uploads/cc/{{slug}}"
+    fields:
+      - { label: "CC 名称（如 七星CC1）", name: "title", widget: "string" }
+      - { label: "调色类型（可填多个，用、分隔，如 国漫调色、漫剧调色）", name: "category", widget: "string", required: false }
+      - { label: "封面图", name: "cover", widget: "image", required: false, hint: "这套 CC 的图/视频会存进它自己的文件夹，不会盖到别的 CC" }
+      - { label: "视频文件（MP4，可空）", name: "videoFile", widget: "file", required: false, hint: "这套 CC 的图/视频会存进它自己的文件夹，不会盖到别的 CC" }
+      - { label: "隐藏（不显示在前台）", name: "hidden", widget: "boolean", required: false, default: false }
 
   # 4. 动漫适配预览
   - name: "anime"
