@@ -512,7 +512,7 @@ async function ccFilesRemote(){
     const cached = ccCacheGet();
     if (cached && cached.length) return cached;
     try{
-        const res = await fetch("https://api.github.com/repos/" + CC_REPO + "/contents/data/cc?ref=main", {cache: "no-store"});
+        const res = await fetch("https://api.github.com/repos/" + CC_REPO + "/contents/images/uploads/cc?ref=main", {cache: "no-store"});
         if (!res.ok) return [];
         const list = await res.json();
         if (!Array.isArray(list)) return [];
@@ -531,7 +531,7 @@ async function loadCCList(){
     ]);
     remote.forEach(f => { if (files.indexOf(f) < 0) files.push(f); });
     if (!files.length) return await loadJSON("./data/cc_list.json", {items: []});
-    const arr = await Promise.all(files.map(f => loadJSON("./data/cc/" + f, null)));
+    const arr = await Promise.all(files.map(f => loadJSON("./images/uploads/cc/" + f, null)));
     // 顺序沿用 cc_index.json 的文件顺序（已按拼音首字母人工排好）
     return {items: arr.filter(Boolean)};
     return {items: clean};

@@ -102,13 +102,13 @@ collections:
   - name: "cc"
     label: "调色预设 CC"
     label_singular: "CC"
-    folder: "data/cc"
+    folder: "images/uploads/cc"
     create: true
     extension: "json"
     format: "json"
     identifier_field: "title"
     summary: "{{title}}"
-    media_folder: "../../images/uploads/cc/{{slug}}"
+    media_folder: "{{slug}}"
     public_folder: "/seven-site/images/uploads/cc/{{slug}}"
     fields:
       - { label: "CC 名称（如 七星CC1）", name: "title", widget: "string" }
