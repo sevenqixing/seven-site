@@ -634,7 +634,12 @@ function renderSite(){
         </a>`).join("");
 
     setText("materialTitle", SITE.materialTitle || "素材群");
-    setText("materialDesc", SITE.materialDesc || "");
+    const mdesc = document.getElementById("materialDesc");
+    if (mdesc){
+        const t = String(SITE.materialDesc || "").trim();
+        mdesc.textContent = t;
+        mdesc.style.display = t ? "" : "none";
+    }
     setText("colorTitle", SITE.colorTitle || "调色库");
     setText("contactTitle", SITE.contactTitle || "★ 联系接单");
     setText("contactText", SITE.contactText || "");
@@ -1027,7 +1032,7 @@ function renderChips(){
     const animeCount = {};
     ANIMES.forEach(x => { animeCount[x.anime] = (animeCount[x.anime] || 0) + 1; });
     document.getElementById("animeChips").innerHTML = allAnimes.map(t =>
-        `<a class="chip" data-anime="${esc(t)}">${esc(t)} <span class="count">${animeCount[t] || 0}</span></a>`).join("") || `<span style="font-size:13px;color:var(--ink-soft)">后台添加预览后这里会出现动漫</span>`;
+        `<a class="chip" data-anime="${esc(t)}">${esc(t)} <span class="count">${animeCount[t] || 0}</span></a>`).join("");
     document.querySelectorAll("#animeChips .chip").forEach(c => c.onclick = () => openAnime(c.dataset.anime));
 }
 
