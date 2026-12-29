@@ -55,15 +55,6 @@ collections:
           - { label: "素材群标题", name: "materialTitle", widget: "string", default: "素材群" }
           - { label: "素材群说明", name: "materialDesc", widget: "text", required: false }
           - { label: "调色库标题", name: "colorTitle", widget: "string", default: "调色库" }
-          - label: "合集总预览（调色库标题右边按钮，一个视频可演示多款 CC）"
-            name: "ccShowcase"
-            widget: "list"
-            required: false
-            summary: "{{fields.name}}"
-            fields:
-              - { label: "名称（如 合集预览1）", name: "name", widget: "string" }
-              - { label: "视频文件（MP4）", name: "video", widget: "file", required: false, hint: "上传前把文件名改成不重复的，比如 合集预览1.mp4" }
-              - { label: "封面图（可空）", name: "cover", widget: "image", required: false, hint: "上传前把文件名改成不重复的" }
           - { label: "价目表卡片标题", name: "priceTitle", widget: "string", default: "价目表" }
           - label: "必看卡片（一条一行）"
             name: "notices"
