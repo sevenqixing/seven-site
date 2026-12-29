@@ -46,12 +46,5 @@
   "footerText": "七星 Seven · 仅供业务预览展示",
   "materialCatTitle": "详细分类",
   "materialGroupTitle": "群内部分预览",
-  "materialPreviewTitle": "更多视频和图片预览",
-  "ccShowcase": [
-    {
-      "name": "合集预览1",
-      "video": "/seven-site/images/uploads/漫剧四宫格【漫剧cc1】.mp4",
-      "cover": ""
-    }
-  ]
+  "materialPreviewTitle": "更多视频和图片预览"
 }
