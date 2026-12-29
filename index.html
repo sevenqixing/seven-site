@@ -199,6 +199,20 @@
         .card-meta em{font-style:normal;font-size:12px;padding:3px 10px;border-radius:999px;background:var(--blue-soft);color:#46617f}
         .card-meta em.p{background:var(--pink-soft);color:#a75576;font-weight:600}
         .detail-video:empty{display:none}
+
+        /* 调色详情：动漫预览 / 总预览 切换 */
+        .detail-tabs{display:none;gap:9px;flex-wrap:wrap;margin:2px 0 18px}
+        .detail-tabs.on{display:flex}
+        .detail-tab{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:13.5px;color:var(--nav-text);cursor:pointer;transition:all .18s;user-select:none}
+        .detail-tab:hover{border-color:var(--pink);transform:translateY(-1px)}
+        .detail-tab.active{background:var(--pink);border-color:var(--pink);color:#fff;font-weight:700;box-shadow:0 4px 12px rgba(201,111,151,.22)}
+        .detail-tab .count{font-size:11px;opacity:.75;margin-left:5px}
+        .detail-tab.active .count{opacity:.9}
+        .pv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
+        .pv-item{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 3px 10px rgba(180,150,190,.1)}
+        .pv-item video,.pv-item img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#000}
+        .pv-name{padding:10px 14px;font-size:14px;font-weight:700;color:var(--nav-text)}
+        @media (max-width:760px){.pv-grid{grid-template-columns:1fr}}
         footer{padding:24px 0;text-align:center;color:var(--ink-soft);font-size:12px;position:relative}
         footer::before{content:"✦ ✦ ✦";display:block;color:var(--purple);opacity:.7;letter-spacing:12px;margin-bottom:8px;font-size:12px}
         footer .star{color:var(--pink)}
@@ -376,6 +390,7 @@
         <h2 class="detail-title" id="detailTitle">七星CC1</h2>
         <div class="detail-meta" id="detailMeta"></div>
         <div class="detail-video" id="detailVideo"></div>
+        <div class="detail-tabs" id="detailTabs"></div>
         <div id="detailGroups"></div>
     </div>
 </div>
@@ -555,6 +570,7 @@ async function loadAll(){
         duration: (x.duration || "").toString().trim(),
         cover: assetUrl(x.cover || ""),
         videoFile: assetUrl(x.videoFile || ""),
+        previews: normPreviews(x.previews),
         hidden: !!x.hidden
     })).filter(x => x.title && !x.hidden);
     ANIMES = ((anime && anime.items) || []).map(x => ({
@@ -1063,15 +1079,80 @@ function filterPresets(){
 }
 document.getElementById("searchInput").addEventListener("input", filterPresets);
 
+// 总预览数据（后台每条 = 一个视频/图，像 预览1、预览2）
+function normPreviews(v){
+    if (!v) return [];
+    const arr = Array.isArray(v) ? v : [v];
+    return arr.map(function(x, i){
+        if (typeof x === "string") return { name: "预览" + (i + 1), video: assetUrl(x), cover: "" };
+        x = x || {};
+        return {
+            name: String(x.name || x.title || ("预览" + (i + 1))).trim(),
+            video: assetUrl(x.video || x.videoFile || x.file || ""),
+            cover: assetUrl(x.cover || x.image || "")
+        };
+    }).filter(function(x){ return x.video || x.cover; });
+}
+
+let detailTab = "anime";
+
+function renderDetailTabs(p){
+    const wrap = document.getElementById("detailTabs");
+    if (!wrap) return;
+    const pvs = (p && p.previews) || [];
+    if (!pvs.length){
+        wrap.className = "detail-tabs";
+        wrap.innerHTML = "";
+        detailTab = "anime";
+        return;
+    }
+    if (detailTab === "pv" && !pvs.length) detailTab = "anime";
+    const animeCount = animesOfPreset((p && p.title) || "").length;
+    wrap.className = "detail-tabs on";
+    wrap.innerHTML =
+        `<div class="detail-tab ${detailTab === "anime" ? "active" : ""}" data-tab="anime">动漫预览<span class="count">${animeCount}</span></div>` +
+        `<div class="detail-tab ${detailTab === "pv" ? "active" : ""}" data-tab="pv">总预览<span class="count">${pvs.length}</span></div>`;
+    wrap.querySelectorAll(".detail-tab").forEach(function(el){
+        el.onclick = function(){
+            detailTab = el.dataset.tab;
+            renderDetailTabs(p);
+            renderDetailBody();
+        };
+    });
+}
+
+function renderTotalPreviews(p){
+    const wrap = document.getElementById("detailGroups");
+    const list = (p && p.previews) || [];
+    if (!list.length){
+        wrap.innerHTML = `<p style="color:var(--ink-soft)">这套 CC 还没有总预览，后台在「总预览」里加视频就行。</p>`;
+        return;
+    }
+    wrap.innerHTML = `<div class="pv-grid">` + list.map(function(x){
+        const media = x.video
+            ? `<video src="${esc(x.video)}" controls playsinline preload="metadata"${x.cover ? ` poster="${esc(x.cover)}"` : ""}></video>`
+            : `<img src="${esc(x.cover)}" alt="" loading="lazy">`;
+        return `<div class="pv-item">${media}${x.name ? `<div class="pv-name">${esc(x.name)}</div>` : ""}</div>`;
+    }).join("") + `</div>`;
+}
+
+function renderDetailBody(){
+    const p = currentPreset || {};
+    if (detailTab === "pv") renderTotalPreviews(p);
+    else renderDetailGroups(animesOfPreset(p.title));
+}
+
 function openPreset(title){
     const p = presetByTitle(title) || {title, category: []};
     currentPreset = p;
+    detailTab = "anime";
     document.getElementById("detailSearch").value = "";
     document.getElementById("detailTitle").textContent = p.title;
     document.getElementById("detailMeta").innerHTML =
         (p.category && p.category.length ? `<span>类型 <b>${esc(p.category.join(" · "))}</b></span>` : "");
     document.getElementById("detailVideo").innerHTML = p.videoFile ? videoBlock(p.videoFile) : "";
-    renderDetailGroups(animesOfPreset(p.title));
+    renderDetailTabs(p);
+    renderDetailBody();
     show("view-detail");
 }
 
@@ -1151,6 +1232,8 @@ document.getElementById("animeSearch").addEventListener("input", e => {
 });
 document.getElementById("detailSearch").addEventListener("input", e => {
     const kw = e.target.value.toLowerCase();
+    detailTab = "anime";
+    if (currentPreset) renderDetailTabs(currentPreset);
     renderDetailGroups(animesOfPreset((currentPreset && currentPreset.title) || "").filter(x => !kw || x.anime.toLowerCase().includes(kw)));
 });
 
