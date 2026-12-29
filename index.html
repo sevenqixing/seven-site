@@ -86,11 +86,6 @@
         .chip .count{font-size:11px;color:var(--ink-soft)}
         .play-tip{margin:10px 2px 2px;font-size:12px;line-height:1.7;color:var(--ink-soft);letter-spacing:.2px}
 
-        /* 调色库·合集总预览卡片 */
-        .showcase-row{display:none;margin:0 0 22px}
-        .showcase-row.on{display:block}
-        .showcase-row .card{max-width:420px}
-        .showcase-row .card-body h3{font-size:16px}
         .desc-lead-sm{color:#c04a7b!important;font-weight:700}
         .detail-info .desc-lead{display:inline-block;margin:4px 0 10px;padding:7px 14px;border-radius:12px;background:linear-gradient(100deg,var(--pink) 0%,var(--pink-soft) 45%,var(--blue-soft) 100%);color:#c04a7b;font-size:19px;font-weight:800;letter-spacing:.4px;line-height:1.45;box-shadow:0 3px 10px rgba(201,111,151,.18)}
         .chip.active{background:var(--pink);color:#fff;border-color:var(--pink)}
@@ -326,8 +321,6 @@
                 <ul class="notice-rows" id="noticeItems"></ul>
             </div>
 
-            <div class="showcase-row" id="showcaseRow"></div>
-
             <div class="chip-group">
                 <div class="chip-label">调色类型</div>
                 <div class="chips" id="typeChips"></div>
@@ -442,18 +435,6 @@
     <span class="lightbox-close" id="lightboxClose">×</span>
     <div class="lightbox-box"><img id="lightboxImg" src="" alt=""></div>
     <div class="lightbox-count" id="lightboxCount"></div>
-</div>
-
-<!-- ===== 合集总预览视图 ===== -->
-<div id="view-showcase" class="view">
-    <div class="container" style="padding-top:34px">
-        <a class="detail-back" id="showcaseBackBtn">← 返回调色库</a>
-        <div class="section-head" style="margin-top:10px">
-            <h2><span class="star">★</span> <span>合集总预览</span></h2>
-        </div>
-        <p class="play-tip">一个视频里演示了好几款 CC，按顺序看就行。</p>
-        <div class="pv-grid" id="showcaseGrid"></div>
-    </div>
 </div>
 
 <script>
@@ -625,7 +606,7 @@ async function loadAll(){
 
 // ================= 视图切换 =================
 const viewList = document.getElementById("view-list");
-const views = ["view-material","view-detail","view-anime","view-preview","view-showcase"];
+const views = ["view-material","view-detail","view-anime","view-preview"];
 let listScrollY = 0;
 function show(id, opts){
     opts = opts || {};
@@ -710,60 +691,7 @@ function renderSite(){
     setText("materialGroupTitle", SITE.materialGroupTitle || "群内部分预览");
     setText("materialPreviewTitle", SITE.materialPreviewTitle || "更多视频和图片预览");
     setText("materialCatTitle", SITE.materialCatTitle || "详细分类");
-    renderShowcase();
 }
-
-// 调色库合集总预览（一个视频里演示 CC1/CC2/CC3 多款）
-function normShowcase(){
-    const raw = SITE.ccShowcase;
-    const arr = Array.isArray(raw) ? raw : (raw ? [raw] : []);
-    return arr.map(function(x, i){
-        if (typeof x === "string") return { name: "合集预览" + (i + 1), video: assetUrl(x), cover: "" };
-        x = x || {};
-        return {
-            name: String(x.name || x.title || ("合集预览" + (i + 1))).trim(),
-            video: assetUrl(x.video || x.videoFile || x.file || ""),
-            cover: assetUrl(x.cover || x.image || "")
-        };
-    }).filter(function(x){ return x.video || x.cover; });
-}
-
-function renderShowcase(){
-    const row = document.getElementById("showcaseRow");
-    const grid = document.getElementById("showcaseGrid");
-    if (!row || !grid) return;
-    const list = normShowcase();
-    row.classList.toggle("on", list.length > 0);
-    if (!list.length){
-        row.innerHTML = "";
-        grid.innerHTML = "";
-        return;
-    }
-    const first = list[0];
-    row.innerHTML = `<div class="card" id="showcaseCard">
-            ${cardMedia({ videoFile: first.video, cover: first.cover }, "once")}
-            <div class="card-body">
-                <h3>合集总预览</h3>
-                <p class="card-sub">一个视频演示多款 CC · 共 ${list.length} 条</p>
-                <div class="detail-go">点开看全部合集预览</div>
-            </div>
-        </div>`;
-    row.querySelector("#showcaseCard").onclick = openShowcase;
-
-    grid.innerHTML = list.map(function(x){
-        const media = x.video
-            ? `<video src="${esc(x.video)}" controls playsinline preload="metadata"${x.cover ? ` poster="${esc(x.cover)}"` : ""}></video>`
-            : `<img src="${esc(x.cover)}" alt="" loading="lazy">`;
-        return `<div class="pv-item">${media}${x.name ? `<div class="pv-name">${esc(x.name)}</div>` : ""}</div>`;
-    }).join("");
-}
-
-function openShowcase(){
-    if (!normShowcase().length) return;
-    show("view-showcase");
-}
-
-document.getElementById("showcaseBackBtn").onclick = function(){ showList(); };
 
 function renderPrices(){
     const bar = document.getElementById("priceBar");
